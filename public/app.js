@@ -1,6 +1,6 @@
 import {shop} from './config.js';
 import {translate} from './language.js';
-import {dishes,freshPlan,validPlan,futureEvent,amount,rupees,sabjiIds,quantityIds,chooseSabji,restoreCart,whatsappOrderUrl} from './model.js';
+import {dishes,freshPlan,validPlan,futureEvent,amount,rupees,sabjiIds,premiumIds,quantityIds,chooseSabji,restoreCart,whatsappOrderUrl} from './model.js';
 import {render,estimate,fulfil,routes} from './view.js';
 const path=location.pathname.replace(/\/$/,'')||'/';
 const storage=(store,key,fallback)=>{try{return JSON.parse(store.getItem(key))??fallback}catch{return fallback}};
@@ -11,9 +11,9 @@ let cart=restoreCart(storage(localStorage,'sf.cart',null));
 let plan=structuredClone(cart||freshPlan());
 const dish=new URLSearchParams(location.search).get('dish');
 if(sabjiIds.includes(dish)){chooseSabji(plan.items,dish);plan.extraSabjis=(plan.extraSabjis||[]).filter(id=>id!==dish)}
-if(['raita','dahi'].includes(dish)&&!plan.items[dish])plan.items[dish]=1;
+if(['raita','dahi',...premiumIds].includes(dish)&&!plan.items[dish])plan.items[dish]=1;
 let fields=storage(sessionStorage,'sf.fields',{});
-const fileCheckout=Boolean(document.body.dataset.page);
+const fileCheckout=location.protocol==='file:'||Boolean(document.body.dataset.page);
 const save=(store,k,v)=>store.setItem(k,JSON.stringify(v));
 const q=sel=>document.querySelector(sel);
 function persistFields(form){
@@ -31,19 +31,31 @@ function draw(){
   document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
   document.querySelectorAll('[data-group]').forEach(el=>el.hidden=b.dataset.filter!=='All dishes'&&el.dataset.group!==b.dataset.filter);
  });
+ if(path==='/cart'&&cart&&sessionStorage.getItem('sf.cartUpdated')){
+  const message=document.createElement('p');message.setAttribute('role','status');message.textContent=t('Cart updated.');
+  q('main h1').after(message);sessionStorage.removeItem('sf.cartUpdated');
+ }
+ const root=q('#app');
+ root.addEventListener('error',onImageError,true);
+ root.oninvalid=null;
+ root.addEventListener('invalid',onInvalid,true);
+ root.addEventListener('input',clearError);
  if(q('#planner'))bindPlanner();
  if(q('#checkout'))bindCheckout();
  if(q('#remove'))q('#remove').onclick=()=>{cart=null;plan=freshPlan();localStorage.removeItem('sf.cart');sessionStorage.removeItem('sf.request');draw()};
 
 }
+function onImageError(event){
+ const img=event.target;if(img.tagName!=='IMG')return;
+ const label=document.createElement('span');
+ label.className='photo-fallback';label.textContent=img.alt+' · '+t('Photo unavailable');img.replaceWith(label);
+}
+function onInvalid(event){event.target.setCustomValidity(t('Check this field.'))}
+function clearError(event){event.target.setCustomValidity?.('')}
 function bindPlanner(){
  const f=q('#planner');
  function update(e){
-  const oldGuests=plan.guests;
   const guests=Number(f.elements.guests.value);
-  if(e?.target.name==='guests'&&guests>0&&guests<=shop.maxGuests&&oldGuests>0){
-   f.elements.chapati.value=Math.min(500,Math.max(shop.minChapatis,Math.round(plan.items.chapati*guests/oldGuests)));
-  }
   plan={guests,items:Object.fromEntries(quantityIds.map(id=>[id,Number(f.elements[id].value)]))};
   const included=f.elements.sabji.value;
   chooseSabji(plan.items,included);
@@ -54,11 +66,23 @@ function bindPlanner(){
    if(box.disabled)box.checked=false;
    if(box.checked)plan.extraSabjis.push(box.value);
   }
+  for(const input of f.querySelectorAll('input[type=number]')){
+   const number=input.valueAsNumber;
+   input.previousElementSibling.disabled=!(number>Number(input.min));
+   input.nextElementSibling.disabled=number>=Number(input.max);
+  }
+  q('#planner-total').textContent=rupees(amount(plan))+' · ';
   q('#estimate').innerHTML=estimate(plan,t);q('#error').textContent='';
  }
  f.oninput=update;
+ f.addEventListener('focusout',e=>{
+  const input=e.target;
+  if(input.type!=='number')return;
+  input.value=Math.max(Number(input.min),Math.min(Number(input.max),Math.floor(input.valueAsNumber||0)));
+  update();
+ });
  f.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const input=b.parentElement.querySelector('input');input.value=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)+Number(b.dataset.step)));update({target:input})});
- f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}save(localStorage,'sf.cart',plan);location.assign('/cart')};
+ f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}save(localStorage,'sf.cart',plan);sessionStorage.setItem('sf.cartUpdated','1');location.assign('/cart')};
 }
 function bindCheckout(){
  const form=q('#checkout');
@@ -89,7 +113,6 @@ function bindCheckout(){
    const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...order,id:token.id})});
    if(!response.ok)throw new Error(response.status===429?'Too many requests. Please try again later.':response.status===400?'Please check the form and try again.':'We could not save your request. Your cart is still here. Please retry.');
    const saved=await response.json();
-   if(saved.whatsappQueued){q('#error').textContent=t('Order notification queued for the kitchen.');return}
    location.assign(whatsappOrderUrl(saved,t));
   }catch(err){
    q('#error').textContent=t(err.message?.includes('Please')?err.message:'We could not save your request. Your cart is still here. Please retry.');

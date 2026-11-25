@@ -4,7 +4,7 @@ import {orderEndpoint} from './orders.js';
 const descriptions={
  '/':'Hand-rolled Rajasthani chapatis and homestyle sabjis from a family kitchen in Tamil Nadu. Plan a gathering for up to 50 people.',
  '/about':'Meet the family behind Sharmaji Foods and discover the chai shop where the story began.',
- '/menu':'Browse freshly made chapatis, lauki, aloo, gobi sabji and optional dahi.',
+ '/menu':'Explore nine regular sabjis, Matar Paneer, Mix Veg, chapatis and curd sides with photos and simple dish guides.',
  '/bulk-orders':'Customize chapatis, sabji portions and curd for a gathering of up to 50 people.',
  '/cart':'Review the estimated cost and quantities for your family-style meal.',
  '/checkout':'Choose delivery or pickup and send the kitchen your advance booking request.',

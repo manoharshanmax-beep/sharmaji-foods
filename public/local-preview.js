@@ -5,16 +5,430 @@ function localLinks(html){
   return filenames[path]?'href="'+filenames[path]+(query?'?'+query:'')+'"':original;
  }).replaceAll('src="/images/','src="public/images/');
 }
+const products = {
+  "chapati": {
+    "group": "Chapatis",
+    "price": 25,
+    "name": [
+      "Chapati",
+      "சப்பாத்தி",
+      "चपाती"
+    ],
+    "plain": [
+      "Whole-wheat flatbread",
+      "கோதுமை ரொட்டி",
+      "गेहूँ की रोटी"
+    ],
+    "description": [
+      "Wheat dough is rolled thin and cooked on a hot griddle for a soft bread with toasted spots.",
+      "கோதுமை மாவை மெல்லிய வட்டமாகத் தேய்த்து சூடான தவாவில் சுடுவதால் மென்மையான ரொட்டி கிடைக்கிறது.",
+      "गेहूँ के आटे की पतली रोटी तवे पर सेंकी जाती है। यह मुलायम होती है और इस पर हल्की चित्तियाँ पड़ती हैं।"
+    ],
+    "ingredients": [
+      "Whole-wheat flour, water",
+      "முழுக் கோதுமை மாவு, தண்ணீர்",
+      "साबुत गेहूँ का आटा, पानी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat.",
+    "pair": "aloo"
+  },
+  "lauki": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Lauki Sabji",
+      "லௌகி சப்ஜி",
+      "लौकी की सब्ज़ी"
+    ],
+    "plain": [
+      "Bottle gourd curry",
+      "சுரைக்காய் கறி",
+      "लौकी की तरी"
+    ],
+    "description": [
+      "Bottle gourd softens as it simmers with spices and takes on the flavour of the gravy.",
+      "சுரைக்காய் மசாலாவுடன் மெதுவாக வெந்து குழம்பின் சுவையை உறிஞ்சுகிறது.",
+      "लौकी मसालों के साथ धीमी आँच पर पककर नरम होती है और तरी का स्वाद सोख लेती है।"
+    ],
+    "ingredients": [
+      "Bottle gourd, spices",
+      "சுரைக்காய், மசாலா",
+      "लौकी, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "aloo": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Aloo Sabji",
+      "ஆலு சப்ஜி",
+      "आलू की सब्ज़ी"
+    ],
+    "plain": [
+      "Potato curry",
+      "உருளைக்கிழங்கு கறி",
+      "मसालेदार आलू"
+    ],
+    "description": [
+      "Tender pieces of potato carry the warm, savoury flavour of homestyle masala.",
+      "மென்மையான உருளைக்கிழங்குத் துண்டுகளில் வீட்டு மசாலாவின் மணம் நிறைந்திருக்கும்.",
+      "नरम आलू के टुकड़ों में घरेलू मसाले का स्वाद अच्छी तरह घुलता है।"
+    ],
+    "ingredients": [
+      "Potatoes, masala",
+      "உருளைக்கிழங்கு, மசாலா",
+      "आलू, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "gobi": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Gobi Sabji",
+      "கோபி சப்ஜி",
+      "गोभी की सब्ज़ी"
+    ],
+    "plain": [
+      "Cauliflower curry",
+      "காலிஃபிளவர் கறி",
+      "फूलगोभी की सब्ज़ी"
+    ],
+    "description": [
+      "Cauliflower florets cook with masala that clings to their branching tips.",
+      "காலிஃபிளவர் பூக்களை மசாலாவுடன் வேகவைக்கும்போது மசாலா பூக்களில் நன்கு படிகிறது.",
+      "फूलगोभी के छोटे फूल मसालों के साथ पकते हैं और उनके सिरों पर मसाला अच्छी तरह चिपकता है।"
+    ],
+    "ingredients": [
+      "Cauliflower, masala",
+      "காலிஃபிளவர், மசாலா",
+      "फूलगोभी, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "bhindi": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Bhindi Sabji",
+      "பிண்டி சப்ஜி",
+      "भिंडी की सब्ज़ी"
+    ],
+    "plain": [
+      "Ladies’ finger with onions",
+      "வெண்டைக்காய் வெங்காய வதக்கல்",
+      "भिंडी प्याज़"
+    ],
+    "description": [
+      "Sliced okra is pan-cooked with onions and turmeric for a savoury, lightly sweet bite.",
+      "வெண்டைக்காயை நறுக்கி வெங்காயம், மஞ்சளுடன் வதக்குவதால் லேசான இனிப்புடன் சுவையாக இருக்கும்.",
+      "कटी भिंडी को प्याज़ और हल्दी के साथ कड़ाही में पकाया जाता है। प्याज़ इसमें हल्की मिठास देता है।"
+    ],
+    "ingredients": [
+      "Okra, onion, turmeric",
+      "வெண்டைக்காய், வெங்காயம், மஞ்சள்",
+      "भिंडी, प्याज़, हल्दी"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "karela": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Karela Sabji",
+      "கரேலா சப்ஜி",
+      "करेले की सब्ज़ी"
+    ],
+    "plain": [
+      "Spiced bitter gourd",
+      "பாகற்காய் கறி",
+      "मसालेदार करेला"
+    ],
+    "description": [
+      "Ridges of bitter gourd hold the spices. Its distinctive bitter flavour comes through even after cooking.",
+      "பாகற்காயின் மேடுபள்ளங்களில் மசாலா படியும். வெந்த பின்னும் அதன் தனித்துவமான கசப்பு இருக்கும்.",
+      "करेले की धारियों में मसाला बस जाता है। पकने के बाद भी इसका खास कड़वापन रहता है।"
+    ],
+    "ingredients": [
+      "Bitter gourd, spices",
+      "பாகற்காய், மசாலா",
+      "करेला, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "dal": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Dal Fry",
+      "தால் ஃப்ரை",
+      "दाल फ्राई"
+    ],
+    "plain": [
+      "Tempered yellow lentils",
+      "தாளித்த மஞ்சள் பருப்பு",
+      "तड़के वाली पीली दाल"
+    ],
+    "description": [
+      "Yellow lentils are cooked until soft, then finished with tomato and a fragrant spice tempering called tadka.",
+      "மஞ்சள் பருப்பை மென்மையாக வேகவைத்து தக்காளி, மணமிக்க மசாலாத் தாளிப்புடன் சேர்க்கிறோம்.",
+      "पीली दाल को नरम होने तक पकाकर टमाटर और खुशबूदार मसालों का तड़का दिया जाता है।"
+    ],
+    "ingredients": [
+      "Yellow lentils, tomato, tempering spices",
+      "மஞ்சள் பருப்பு, தக்காளி, தாளிப்பு மசாலா",
+      "पीली दाल, टमाटर, तड़के के मसाले"
+    ],
+    "region": "Across India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "gatte": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Gatte Ki Sabji",
+      "கட்டே கி சப்ஜி",
+      "गट्टे की सब्ज़ी"
+    ],
+    "plain": [
+      "Gram flour dumpling curry",
+      "கடலைமாவு உருண்டைக் குழம்பு",
+      "बेसन के गट्टे"
+    ],
+    "description": [
+      "Firm pieces of chickpea-flour dough simmer in a spiced yogurt gravy with a gentle tang.",
+      "கடலைமாவுத் துண்டுகளை மசாலா கலந்த தயிர்க் குழம்பில் வேகவைக்கும் உணவு. லேசான புளிப்புச் சுவை இருக்கும்.",
+      "बेसन के गट्टे मसालेदार दही की तरी में पकते हैं। गट्टों की बनावट ठोस और तरी हल्की खट्टी होती है।"
+    ],
+    "ingredients": [
+      "Gram flour, yogurt, spices",
+      "கடலை மாவு, தயிர், மசாலா",
+      "बेसन, दही, मसाले"
+    ],
+    "region": "Rajasthan",
+    "allergen": "Contains milk.",
+    "pair": "chapati"
+  },
+  "papad": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Papad Ki Sabji",
+      "பாப்பட் கி சப்ஜி",
+      "पापड़ की सब्ज़ी"
+    ],
+    "plain": [
+      "Papad curry",
+      "அப்பளக் குழம்பு",
+      "पापड़ की तरी"
+    ],
+    "description": [
+      "Pieces of thin papad soften in spiced gravy and soak up its flavour.",
+      "மெல்லிய அப்பளத் துண்டுகள் மசாலாக் குழம்பில் ஊறி மென்மையாகும்.",
+      "पापड़ के पतले टुकड़े मसालेदार तरी में नरम होकर उसका स्वाद सोखते हैं।"
+    ],
+    "ingredients": [
+      "Papad, spiced gravy",
+      "அப்பளம், மசாலாக் குழம்பு",
+      "पापड़, मसालेदार तरी"
+    ],
+    "region": "Rajasthan",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "aloo-pyaz": {
+    "group": "Sabjis",
+    "price": 0,
+    "name": [
+      "Aloo Pyaz Sabji",
+      "ஆலு பியாஸ் சப்ஜி",
+      "आलू प्याज़ की सब्ज़ी"
+    ],
+    "plain": [
+      "Potato and onion curry",
+      "உருளைக்கிழங்கு வெங்காயக் கறி",
+      "आलू और प्याज़ की तरी"
+    ],
+    "description": [
+      "Potatoes cook with onions and masala until the onions turn sweet and coat each piece.",
+      "உருளைக்கிழங்கு, வெங்காயம், மசாலாவை ஒன்றாக வேகவைக்கும்போது வெங்காயம் இனிப்புச் சுவை தருகிறது.",
+      "आलू प्याज़ और मसालों के साथ पकते हैं। पके प्याज़ की हल्की मिठास आलू में उतरती है।"
+    ],
+    "ingredients": [
+      "Potatoes, onions, masala",
+      "உருளைக்கிழங்கு, வெங்காயம், மசாலா",
+      "आलू, प्याज़, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "paneer": {
+    "group": "Premium Sabjis",
+    "price": 300,
+    "name": [
+      "Matar Paneer",
+      "மட்டர் பனீர்",
+      "मटर पनीर"
+    ],
+    "plain": [
+      "Cottage cheese and green pea curry",
+      "பனீர் பட்டாணிக் குழம்பு",
+      "पनीर और हरे मटर की तरी"
+    ],
+    "description": [
+      "Soft paneer cubes and green peas simmer in a rich tomato gravy. The peas add little bursts of sweetness.",
+      "மென்மையான பனீர் துண்டுகளும் பச்சைப் பட்டாணியும் தக்காளிக் குழம்பில் வெந்து லேசான இனிப்பைத் தரும்.",
+      "नरम पनीर और हरे मटर गाढ़ी टमाटर की तरी में पकते हैं। मटर हल्की मिठास देते हैं।"
+    ],
+    "ingredients": [
+      "Paneer, peas, tomato",
+      "பனீர், பட்டாணி, தக்காளி",
+      "पनीर, मटर, टमाटर"
+    ],
+    "region": "North India",
+    "allergen": "Contains milk.",
+    "pair": "chapati"
+  },
+  "mix-veg": {
+    "group": "Premium Sabjis",
+    "price": 260,
+    "name": [
+      "Mix Veg Sabji",
+      "மிக்ஸ் வெஜ் சப்ஜி",
+      "मिक्स वेज सब्ज़ी"
+    ],
+    "plain": [
+      "Mixed seasonal vegetable curry",
+      "பருவகாலக் காய்கறிக் குழம்பு",
+      "मौसमी सब्ज़ियों की तरी"
+    ],
+    "description": [
+      "Seasonal vegetables are cooked together in masala gravy. Each vegetable brings a different bite.",
+      "பருவகாலக் காய்கறிகளை மசாலாக் குழம்பில் சேர்த்து சமைப்பதால் ஒவ்வொரு காயும் தனிச் சுவையும் பதமும் தரும்.",
+      "मौसमी सब्ज़ियाँ मसालेदार तरी में एक साथ पकती हैं। हर सब्ज़ी की अपनी बनावट होती है।"
+    ],
+    "ingredients": [
+      "Seasonal vegetables, masala",
+      "பருவகாலக் காய்கறிகள், மசாலா",
+      "मौसमी सब्ज़ियाँ, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "chapati"
+  },
+  "dahi": {
+    "group": "Sides",
+    "price": 10,
+    "name": [
+      "Dahi",
+      "தஹி",
+      "दही"
+    ],
+    "plain": [
+      "Plain curd",
+      "தயிர்",
+      "सादा दही"
+    ],
+    "description": [
+      "Milk is cultured into smooth, gently tangy curd. Spoon it alongside a spiced sabji.",
+      "பாலை உறையவைத்தால் மென்மையான, லேசான புளிப்புள்ள தயிர் கிடைக்கும். மசாலாக் கறியுடன் சேர்த்துச் சாப்பிடலாம்.",
+      "दूध को जमाकर मुलायम और हल्का खट्टा दही बनाया जाता है। इसे मसालेदार सब्ज़ी के साथ लें।"
+    ],
+    "ingredients": [
+      "Cultured milk",
+      "உறையவைத்த பால்",
+      "जमाया हुआ दूध"
+    ],
+    "region": "Across India",
+    "allergen": "Contains milk.",
+    "pair": "chapati"
+  },
+  "raita": {
+    "group": "Sides",
+    "price": 25,
+    "name": [
+      "Rajasthani Raita",
+      "ராஜஸ்தானி ராய்த்தா",
+      "राजस्थानी रायता"
+    ],
+    "plain": [
+      "Seasoned curd",
+      "மசாலாத் தயிர்",
+      "मसाले वाला दही"
+    ],
+    "description": [
+      "Curd is stirred with traditional seasonings for a cool, gently tangy side served with chapati and curry.",
+      "தயிரில் பாரம்பரிய மசாலாவைக் கலந்து சப்பாத்தி, கறியுடன் பரிமாறும் லேசான புளிப்புள்ள துணை உணவு.",
+      "दही में पारंपरिक मसाले मिलाकर बनाया गया हल्का खट्टा और ठंडा साथ, जो चपाती और सब्ज़ी के साथ परोसा जाता है।"
+    ],
+    "ingredients": [
+      "Curd, seasonings",
+      "தயிர், மசாலா",
+      "दही, मसाले"
+    ],
+    "region": "Rajasthan",
+    "allergen": "Contains milk.",
+    "pair": "chapati"
+  }
+};
 // Public business information. Use international format for phone and WhatsApp.
 // Add approved reviews as {name, en, ta, hi}; show only with customer permission.
 const shop = {
   name: 'Sharmaji Foods', samplePrices: false, maxGuests: 50, minChapatis: 15, extraSabjiPrice: 100,
-  prices: {chapati: 25, lauki: 0, aloo: 0, gobi: 0, dahi: 10, raita: 25},
-  deliveryCharge: 40, deliveryAreas: [], phone: '', whatsapp: '+919626750414', email: '',
+  prices: Object.fromEntries(Object.entries(products).map(([id,product])=>[id,product.price])),
+  deliveryCharge: 40, deliveryAreas: [], phone: '+919626750414', whatsapp: '+919626750414', email: '',
   pickupAddress: '', leadHours: 0, reviews: []
 };
 
-const rows = `Minimum chapati order|குறைந்தபட்ச சப்பாத்தி எண்ணிக்கை|चपातियों का न्यूनतम ऑर्डर
+const rows = `Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
+Premium Sabjis|சிறப்பு சப்ஜிகள்|प्रीमियम सब्ज़ियाँ
+Understanding Our Menu|உணவுப் பட்டியலைப் புரிந்துகொள்வோம்|हमारे व्यंजन समझें
+What is Chapati?|சப்பாத்தி என்றால் என்ன?|चपाती क्या है?
+What is Sabji?|சப்ஜி என்றால் என்ன?|सब्ज़ी क्या है?
+What is Complimentary Sabji?|இலவச சப்ஜி என்றால் என்ன?|मुफ़्त सब्ज़ी क्या है?
+What is Premium Sabji?|சிறப்பு சப்ஜி என்றால் என்ன?|प्रीमियम सब्ज़ी क्या है?
+What is Dahi?|தஹி என்றால் என்ன?|दही क्या है?
+What is Raita?|ராய்த்தா என்றால் என்ன?|रायता क्या है?
+A soft wheat flatbread, also called roti.|கோதுமையால் செய்யப்படும் மென்மையான ரொட்டி.|गेहूँ की मुलायम रोटी को चपाती भी कहते हैं।
+A cooked vegetable dish or curry eaten with roti. Our selection also includes lentils.|ரொட்டியுடன் சாப்பிடும் காய்கறிக் கறி அல்லது குழம்பு. எங்கள் பட்டியலில் பருப்பும் உள்ளது.|रोटी के साथ खाई जाने वाली सूखी या तरी वाली सब्ज़ी। हमारे विकल्पों में दाल भी है।
+One regular sabji is included with your chapati order.|சப்பாத்தி ஆர்டருடன் ஒரு வழக்கமான சப்ஜி இலவசம்.|आपके चपाती ऑर्डर में एक सामान्य सब्ज़ी मुफ़्त है।
+Matar Paneer and Mix Veg are priced separately.|மட்டர் பனீர் மற்றும் மிக்ஸ் வெஜ் தனிக் கட்டணத்தில் கிடைக்கும்.|मटर पनीर और मिक्स वेज के दाम अलग हैं।
+Plain Indian curd made from milk.|பாலை உறையவைத்துச் செய்யப்படும் தயிர்.|दूध जमाकर बनाया गया सादा दही।
+Curd mixed with traditional seasonings.|பாரம்பரிய மசாலா சேர்த்த தயிர்.|पारंपरिक मसालों के साथ मिलाया गया दही।
+Know More|மேலும் அறிய|और जानें
+Vegetarian|சைவம்|शाकाहारी
+Illustrative photos|மாதிரிப் படங்கள்|सांकेतिक तस्वीरें
+Photo unavailable|படம் கிடைக்கவில்லை|तस्वीर उपलब्ध नहीं है
+Traditional preparation|பாரம்பரிய செய்முறை|पारंपरिक विधि
+Region|பகுதி|क्षेत्र
+North India|வட இந்தியா|उत्तर भारत
+Rajasthan|ராஜஸ்தான்|राजस्थान
+Across India|இந்தியா முழுவதும்|पूरे भारत में
+Pairs with|இதனுடன் சாப்பிடலாம்|इसके साथ परोसें
+Kitchen notes|சமையலறைக் குறிப்புகள்|रसोई से जानकारी
+Contains wheat.|கோதுமை உள்ளது.|गेहूँ शामिल है।
+Contains milk.|பால் உள்ளது.|दूध शामिल है।
+Ask about ingredients and shared utensils if you have an allergy. Confirm spice level and serving size with the kitchen.|ஒவ்வாமை இருந்தால் சேர்மானங்கள், பகிரப்படும் பாத்திரங்கள் குறித்துக் கேளுங்கள். காரத்தின் அளவு, பரிமாறும் அளவை சமையலறையுடன் உறுதிசெய்யுங்கள்.|एलर्जी हो तो सामग्री और साझा बर्तनों के बारे में पूछें। तीखापन और परोस की मात्रा रसोई से पक्की करें।
+Review your order|ஆர்டரைச் சரிபார்க்கவும்|अपना ऑर्डर जाँचें
+Price|விலை|कीमत
+Included or extra|இலவசம் அல்லது கூடுதல்|मुफ़्त या अतिरिक्त
+Cart updated.|கூடை புதுப்பிக்கப்பட்டது.|कार्ट अपडेट हो गया।
+Check this field.|இந்த விவரத்தைச் சரிபார்க்கவும்.|यह जानकारी जाँचें।
+Minimum chapati order|குறைந்தபட்ச சப்பாத்தி எண்ணிக்கை|चपातियों का न्यूनतम ऑर्डर
 Extra sabji|கூடுதல் சப்ஜி|अतिरिक्त सब्ज़ी
 Additional sabjis (optional)|கூடுதல் சப்ஜிகள் (விருப்பம்)|अतिरिक्त सब्ज़ियाँ (वैकल्पिक)
 Order on WhatsApp|வாட்ஸ்ஆப்பில் ஆர்டர் செய்யுங்கள்|WhatsApp पर ऑर्डर करें
@@ -151,22 +565,19 @@ Please check the form and try again.|விவரங்களைச் சரி
 Too many requests. Please try again later.|அதிக கோரிக்கைகள். சிறிது நேரம் கழித்து முயலுங்கள்.|कई अनुरोध आ चुके हैं। कुछ देर बाद कोशिश करें।
 Skip to content|உள்ளடக்கத்துக்குச் செல்ல|मुख्य सामग्री पर जाएँ`;
 const dictionary = Object.fromEntries(rows.split('\n').map(row => { const [en,ta,hi]=row.split('|'); return [en,{en,ta,hi}]; }));
+for (const product of Object.values(products)) {
+ for (const [en,ta,hi] of [product.name,product.plain,product.description,product.ingredients]) dictionary[en]={en,ta,hi};
+}
 const translate = (lang,key) => dictionary[key]?.[lang] || key;
 
-const dishes = [
- ['chapati','Fresh Chapatis','Soft whole-wheat flatbreads, rolled by hand.','Chapatis'],
- ['lauki','Lauki Sabji','Tender bottle gourd cooked with gentle spices.','Sabjis'],
- ['aloo','Aloo Sabji','Golden potatoes tossed with warming spices.','Sabjis'],
- ['gobi','Gobi Sabji','Cauliflower florets with a homestyle masala.','Sabjis'],
- ['dahi','Dahi packet','A cooling side of plain curd.','Sides'],
- ['raita','Raita','Seasoned curd to serve alongside your chapatis.','Sides']
-];
+const dishes=Object.entries(products).map(([id,p])=>[id,p.name[0],p.description[0],p.group]);
+const premiumIds=dishes.filter(d=>d[3]==='Premium Sabjis').map(d=>d[0]);
 const occasions=['Birthday party','Annual day','Family gathering','Office meeting','Religious function','Other event'];
-const freshPlan=()=>({guests:10,extraSabjis:[],items:{chapati:30,lauki:0,aloo:30,gobi:0,dahi:0,raita:0}});
+const freshPlan=()=>({guests:1,extraSabjis:[],items:{...Object.fromEntries(dishes.map(([id])=>[id,0])),chapati:shop.minChapatis,aloo:shop.minChapatis}});
 const amount=plan=>dishes.reduce((sum,[id])=>sum+(plan.items[id]||0)*shop.prices[id],0)+(plan.extraSabjis||[]).length*shop.extraSabjiPrice;
 const rupees=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
-const sabjiIds=['lauki','aloo','gobi'];
-const quantityIds=['chapati','dahi','raita'];
+const sabjiIds=dishes.filter(d=>d[3]==='Sabjis').map(d=>d[0]);
+const quantityIds=['chapati',...premiumIds,'dahi','raita'];
 function chooseSabji(items,id){
  for(const key of sabjiIds)items[key]=key===id?items.chapati:0;
 }
@@ -175,17 +586,27 @@ function validPlan(p){
  const items=p.items;
  const extras=p.extraSabjis===undefined?[]:p.extraSabjis;
  if(!Array.isArray(extras)||new Set(extras).size!==extras.length||!extras.every(id=>sabjiIds.includes(id)&&items[id]===0))return false;
- return dishes.every(([id])=>Number.isInteger(items[id])&&items[id]>=0&&items[id]<=500)
+ return Object.keys(items).every(id=>Object.hasOwn(products,id))&&dishes.every(([id])=>Number.isInteger(items[id])&&items[id]>=0&&items[id]<=500)
   &&items.chapati>=shop.minChapatis&&sabjiIds.filter(id=>items[id]>0).length===1
   &&sabjiIds.some(id=>items[id]===items.chapati);
 }
 function restoreCart(p){
  if(validPlan(p))return p;
- if(!p?.items||p.items.raita!==undefined)return null;
- const items={...p.items,raita:0};
- const selected=sabjiIds.find(id=>items[id]>0)||'aloo';
- chooseSabji(items,selected);
- const cart={guests:p.guests,items};
+ if(!p?.items||!['chapati','aloo','lauki','gobi','dahi'].every(id=>Object.hasOwn(p.items,id)))return null;
+ const items={...Object.fromEntries(dishes.map(([id])=>[id,0])),...p.items};
+ if(p.extraSabjis!==undefined&&!Array.isArray(p.extraSabjis))return null;
+ let extras=(p.extraSabjis||[]).filter(id=>id!=='ker');
+ if(items.ker>0){
+  const replacement=extras.find(id=>sabjiIds.includes(id))||'aloo';
+  chooseSabji(items,replacement);
+  extras=extras.filter(id=>id!==replacement);
+ }
+ delete items.ker;
+ if(p.items.raita===undefined){
+  const selected=sabjiIds.find(id=>items[id]>0)||'aloo';
+  chooseSabji(items,selected);
+ }
+ const cart={...p,items,extraSabjis:extras};
  return validPlan(cart)?cart:null;
 }
 const whatsappOrderUrl=(o,t)=>'https://wa.me/'+shop.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(summary(o,t));
@@ -205,7 +626,7 @@ function summary(o,t=k=>k){
   const name=dishes.find(d=>d[0]===id)[1];
   lines.push(t('Extra sabji')+' · '+t(name)+' — '+rupees(o.extraSabjiPrice??shop.extraSabjiPrice));
  }
- return [shop.name+' · '+t('Your order'),...fields.map(([k,v])=>k+': '+v),'',...lines,t('Delivery')+': '+rupees(o.fee??0),t('Total')+': '+rupees(o.total??orderTotal(o)),o.notes?'\n'+t('Special instructions (optional)')+': '+o.notes:'',shop.samplePrices?t('Sample pricing. The kitchen will confirm the final quote.'):''].filter(Boolean).join('\n');
+ return [shop.name+' · '+t('Your order'),...fields.map(([k,v])=>k+': '+v),'',...lines,t('Food subtotal')+': '+rupees((o.total??orderTotal(o))-(o.fee??0)),t('Delivery')+': '+rupees(o.fee??0),t('Total')+': '+rupees(o.total??orderTotal(o)),o.notes?'\n'+t('Special instructions (optional)')+': '+o.notes:'',shop.samplePrices?t('Sample pricing. The kitchen will confirm the final quote.'):''].filter(Boolean).join('\n');
 }
 
 const routes={'/':'Home','/about':'About Us','/menu':'Food Menu','/bulk-orders':'Bulk Orders','/cart':'Cart','/checkout':'Checkout','/contact':'Contact Us','/404':'Page not found'};
@@ -222,21 +643,48 @@ const bloom='<span aria-hidden="true" class="bloom">❧</span>';
 const logo=`<a href="/" class="brand" aria-label="Sharmaji Foods">${icon('pin')}<span>Sharmaji Foods</span></a>`;
 const btn=(url,label,cls='primary')=>`<a class="btn ${cls}" href="${url}">${label}</a>`;
 const note=t=>shop.samplePrices?`<p class="note">${t('Sample pricing. The kitchen will confirm the final quote.')}</p>`:'';
-const card=(d,t,full)=>{let [id,title,desc,group]=d;return `<a class="dish" data-group="${group}" href="/bulk-orders?dish=${id}"><div class="dish-image">${id==='raita'?'<span class="raita-tile" aria-hidden="true">🥣</span>':`<img src="/images/${id}.webp" alt="${t(title)}" loading="lazy">`}</div><div class="dish-info"><div><h3>${t(title)}</h3>${full?`<p>${t(desc)}</p><small>${sabjiIds.includes(id)?t('Complimentary'):rupees(shop.prices[id])+' / '+t(id==='chapati'?'per chapati':id==='dahi'?'per packet':'per portion')}</small>`:''}</div><span class="add" aria-label="${t('Select dish')}">+</span></div></a>`};
+const guideEntries=[
+ ['What is Chapati?','A soft wheat flatbread, also called roti.'],
+ ['What is Sabji?','A cooked vegetable dish or curry eaten with roti. Our selection also includes lentils.'],
+ ['What is Complimentary Sabji?','One regular sabji is included with your chapati order.'],
+ ['What is Premium Sabji?','Matar Paneer and Mix Veg are priced separately.'],
+ ['What is Dahi?','Plain Indian curd made from milk.'],
+ ['What is Raita?','Curd mixed with traditional seasonings.']
+];
+const guide=t=>`<section class="panel food-guide"><h2>${t('Understanding Our Menu')}</h2><dl>${guideEntries.map(([q,a])=>`<div><dt>${t(q)}</dt><dd>${t(a)}</dd></div>`).join('')}</dl></section>`;
+function priceLabel(id,t){
+ if(sabjiIds.includes(id))return t('Complimentary')+' · '+t('Extra sabji')+' '+rupees(shop.extraSabjiPrice);
+ return rupees(shop.prices[id])+' / '+t(id==='chapati'?'per chapati':'per portion');
+}
+function moreInfo(id,t){
+ const p=products[id];
+ const pair=products[p.pair];
+ return `<details class="dish-details"><summary>${t('Know More')}</summary><p><b>${t('Main ingredients')}</b><br>${t(p.ingredients[0])}</p><p><b>${t('Traditional preparation')}</b><br>${t(p.description[0])}</p><p>${t('Region')} · ${t(p.region)}<br>${t('Pairs with')} · ${t(pair.name[0])}<br>${t(p.group)} · ${priceLabel(id,t)}</p><p><b>${t('Kitchen notes')}</b><br>${p.allergen?t(p.allergen)+' ':''}${t('Ask about ingredients and shared utensils if you have an allergy. Confirm spice level and serving size with the kitchen.')}</p></details>`;
+}
+function foodImage(id,t){
+ const p=products[id];
+ return `<img src="/images/${id}.webp" alt="${t(p.plain[0])}" loading="lazy" decoding="async">`;
+}
+function card([id,title,desc,group],t){
+ return `<article class="dish" data-group="${group}"><div class="dish-image">${foodImage(id,t)}</div><div class="dish-info"><div><small class="veg">● ${t('Vegetarian')}</small><h3>${t(title)}</h3><b>${t(products[id].plain[0])}</b><p>${t(desc)}</p><small>${priceLabel(id,t)}</small>${moreInfo(id,t)}<a class="under" href="/bulk-orders?dish=${id}">${t('Select dish')} +</a></div></div></article>`;
+}
+function collection(t){
+ return ['Chapatis','Sabjis','Premium Sabjis','Sides'].map(group=>`<section class="menu-group" data-group="${group}"><h2>${t(group)}</h2><div class="cards menu-cards">${dishes.filter(d=>d[3]===group).map(d=>card(d,t)).join('')}</div></section>`).join('');
+}
 const story='When our family from Rajasthan made Tamil Nadu home, our chapatis came with us. At our chai shop, customers began ordering them with sabji for their own gatherings. Those orders grew into Sharmaji Foods.';
 function home(t){
  return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i>${t('A Rajasthani kitchen in Tamil Nadu')}</p><h1>${t('Homemade Goodness for')} <em>${t('Every Occasion')}</em></h1><p class="hero-text">${t('Hand-rolled chapatis and homestyle sabjis for gatherings of up to 50.')}</p><div class="actions">${btn('/bulk-orders',t('Plan an Order'))}<a class="under" href="/menu">${t('Explore Menu')}</a></div></div><div class="hero-image"><img fetchpriority="high" src="/images/hero.webp" alt="${t('Fresh Chapatis')} · ${t('Sabjis')} · ${t('Dahi')}"></div></section>
- <section class="wrap feature"><div class="ornament">${bloom}</div><div class="section-title"><h2>${t('From Our Kitchen')}</h2><a class="under" href="/menu">${t('View full menu')}</a></div><div class="cards">${dishes.slice(0,4).map(d=>card(d,t,false)).join('')}</div></section>
+ <section class="wrap feature"><div class="ornament">${bloom}</div><div class="section-title"><h2>${t('From Our Kitchen')}</h2><a class="under" href="/menu">${t('View full menu')}</a></div><p class="note">${t('Illustrative photos')}</p>${collection(t)}</section>
  <section class="story-band"><div class="wrap story-inner"><span class="seal">${icon('pin')}</span><div><p class="eyebrow">${t('Our family story')}</p><h2>${t('It started at our chai shop.')}</h2><p>${t(story)}</p></div>${btn('/about',t('Meet the family'),'light')}</div></section>`;
 }
 function about(t,lang){
  return `<div class="wrap page"><p class="eyebrow">${t('Our family story')}</p><div class="split"><div><h1>${t('It started at our chai shop.')}</h1><p class="lead">${t(story)}</p>${btn('/menu',t('Explore Menu'))}</div><img class="story-photo" src="/images/hero.webp" alt="${t('Fresh Chapatis')}"></div><div class="info-grid"><section class="panel"><h2>${t('Food & hygiene')}</h2><p>${t('Our chapatis contain wheat and our dahi contains milk. Tell us about allergies when you book so the family can discuss ingredients, shared equipment and packing before confirming.')}</p></section><section class="panel"><h2>${t('Customer reviews')}</h2>${shop.reviews.length?shop.reviews.map(r=>`<blockquote>${esc(r[lang]||r.en)}<footer>${esc(r.name)}</footer></blockquote>`).join(''):`<p>${t('Customer reviews will appear here as families share their experiences.')}</p>`}</section></div></div>`;
 }
-function menu(t){return `<div class="wrap page"><p class="eyebrow">${t('Our kitchen')}</p><h1>${t('Our Food Menu')}</h1><p class="lead">${t('Each chapati includes your choice of lauki, aloo or gobi sabji.')} ${t('Minimum chapati order')} · ${shop.minChapatis}. ${t('Extra sabji')} · ${rupees(shop.extraSabjiPrice)}.</p><div class="filters">${['All dishes','Chapatis','Sabjis','Sides'].map((s,i)=>`<button class="chip" aria-pressed="${!i}" data-filter="${s}">${t(s)}</button>`).join('')}</div><div class="cards menu-cards">${dishes.map(d=>card(d,t,true)).join('')}</div>${note(t)}</div>`}
+function menu(t){return `<div class="wrap page"><p class="eyebrow">${t('Our kitchen')}</p><h1>${t('Our Food Menu')}</h1><p class="lead">${t('One regular sabji is included with your chapati order.')} ${t('Minimum chapati order')} · ${shop.minChapatis}. ${t('Extra sabji')} · ${rupees(shop.extraSabjiPrice)}.</p><div class="filters">${['All dishes','Chapatis','Sabjis','Premium Sabjis','Sides'].map((s,i)=>`<button class="chip" aria-pressed="${!i}" data-filter="${s}">${t(s)}</button>`).join('')}</div><p class="note">${t('Illustrative photos')}</p>${collection(t)}${guide(t)}${note(t)}</div>`}
 function estimate(plan,t,fee=null){
- return `<div class="line-items">${dishes.filter(([id])=>plan.items[id]).map(([id,n])=>`<div><span>${t(n)}${sabjiIds.includes(id)?'':' × '+plan.items[id]}</span><b>${sabjiIds.includes(id)?t('Complimentary'):rupees(plan.items[id]*shop.prices[id])}</b></div>`).join('')}${(plan.extraSabjis||[]).map(id=>`<div><span>${t('Extra sabji')} · ${t(dishes.find(d=>d[0]===id)[1])}</span><b>${rupees(shop.extraSabjiPrice)}</b></div>`).join('')}</div>${fee===null?'':`<div class="row"><span>${t('Delivery')}</span><b>${rupees(fee)}</b></div>`}<div class="row total"><span>${t(fee===null?'Food subtotal':'Total')}</span><strong>${rupees(amount(plan)+(fee||0))}</strong></div>`;
+ return `<div class="line-items"><div><span>${t('Guests')}</span><b>${plan.guests}</b></div>${dishes.filter(([id])=>plan.items[id]).map(([id,n])=>`<div><span>${premiumIds.includes(id)?t('Premium Sabjis')+' · '+t(n):t(n)}${sabjiIds.includes(id)?'':' · '+rupees(shop.prices[id])+' × '+plan.items[id]}</span><b>${sabjiIds.includes(id)?t('Complimentary'):rupees(plan.items[id]*shop.prices[id])}</b></div>`).join('')}${(plan.extraSabjis||[]).map(id=>`<div><span>${t('Extra sabji')} · ${t(dishes.find(d=>d[0]===id)[1])}</span><b>${rupees(shop.extraSabjiPrice)}</b></div>`).join('')}</div>${fee===null?'':`<div class="row"><span>${t('Food subtotal')}</span><b>${rupees(amount(plan))}</b></div><div class="row"><span>${t('Delivery')}</span><b>${rupees(fee)}</b></div>`}<div class="row total"><span>${t(fee===null?'Food subtotal':'Total')}</span><strong>${rupees(amount(plan)+(fee||0))}</strong></div>`;
 }
-function counter(key,value,label,max,min=0){return `<div class="counter"><button type="button" data-step="-1" aria-label="− ${label}">−</button><input type="number" inputmode="numeric" aria-label="${label}" name="${key}" min="${min}" max="${max}" required value="${value}"><button type="button" data-step="1" aria-label="+ ${label}">+</button></div>`}
+function counter(key,value,label,max,min=0){return `<div class="counter"><button type="button" data-step="-1" ${value<=min?'disabled':''} aria-label="− ${label}">−</button><input type="number" inputmode="numeric" aria-label="${label}" name="${key}" min="${min}" max="${max}" required value="${value}"><button type="button" data-step="1" aria-label="+ ${label}">+</button></div>`}
 function extraOptions(plan,t){
  return sabjiIds.map(id=>{
   const included=plan.items[id]>0;
@@ -247,17 +695,17 @@ function extraOptions(plan,t){
 }
 function bulk(t,s){
  const p=s.plan||freshPlan();
- const quantityRow=(id,label,unit,min=0)=>`<div class="choice"><div><b>${t(label)}</b><small>${rupees(shop.prices[id])} / ${t(unit)}</small></div>${counter(id,p.items[id],t(label),500,min)}</div>`;
+ const quantityRow=(id,label,unit,min=0)=>`<div class="choice">${foodImage(id,t)}<div><b>${t(label)}</b><small>${rupees(shop.prices[id])} / ${t(unit)}</small></div>${counter(id,p.items[id],t(label),500,min)}</div>${moreInfo(id,t)}`;
  const options=sabjiIds.map(id=>{
   const name=t(dishes.find(d=>d[0]===id)[1]);
-  return `<label class="sabji-option"><input required type="radio" name="sabji" value="${id}" ${p.items[id]>0?'checked':''}><img src="/images/${id}.webp" alt=""><span>${name}</span></label>`;
+  return `<label class="sabji-option"><input required type="radio" name="sabji" value="${id}" ${p.items[id]>0?'checked':''}>${foodImage(id,t)}<span>${name}</span></label>${moreInfo(id,t)}`;
  }).join('');
- return `<div class="wrap page"><p class="eyebrow">${t('Orders for 1–50 guests')}</p><h1>${t('Plan your gathering')}</h1><p class="lead">${t('Each chapati includes your choice of lauki, aloo or gobi sabji.')}</p><form id="planner" class="columns"><section class="panel"><h2>${t('Build your menu')}</h2><div class="choice guest">${icon('people')}<b>${t('Guests')}</b>${counter('guests',p.guests,t('Guests'),shop.maxGuests,1)}</div><div class="choices"><p class="note">${t('Minimum chapati order')} · ${shop.minChapatis}</p>${quantityRow('chapati','Chapati quantity','per chapati',shop.minChapatis)}<fieldset class="sabji-set"><legend>${t('Choose one complimentary sabji')}</legend>${options}</fieldset><fieldset class="sabji-set"><legend>${t('Additional sabjis (optional)')}</legend>${extraOptions(p,t)}</fieldset><h3 class="group-title">${t('Optional add-ons')}</h3>${quantityRow('dahi','Dahi packet','per packet')}${quantityRow('raita','Raita','per portion')}</div></section><aside class="panel summary"><h2>${t('Your estimate')}</h2><div id="estimate" aria-live="polite">${estimate(p,t)}</div><p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<button class="btn primary wide" type="submit">${t(s.cart?'Update cart':'Add to cart')}</button><p id="error" role="alert"></p></aside></form></div>`;
+ return `<div class="wrap page"><p class="eyebrow">${t('Orders for 1–50 guests')}</p><h1>${t('Plan your gathering')}</h1><p class="lead">${t('One regular sabji is included with your chapati order.')} ${t('Illustrative photos')}.</p><form id="planner" class="columns"><section class="panel"><h2>${t('Build your menu')}</h2><div class="choice guest">${icon('people')}<b>${t('Guests')}</b>${counter('guests',p.guests,t('Guests'),shop.maxGuests,1)}</div><div class="choices"><p class="note">${t('Minimum chapati order')} · ${shop.minChapatis}</p>${quantityRow('chapati','Chapati quantity','per chapati',shop.minChapatis)}<fieldset class="sabji-set"><legend>${t('Choose one complimentary sabji')}</legend>${options}</fieldset><fieldset class="sabji-set"><legend>${t('Additional sabjis (optional)')}</legend>${extraOptions(p,t)}</fieldset><h3 class="group-title">${t('Premium Sabjis')}</h3>${premiumIds.map(id=>quantityRow(id,products[id].name[0],'per portion')).join('')}<h3 class="group-title">${t('Sides')}</h3>${quantityRow('dahi','Dahi','per portion')}${quantityRow('raita','Rajasthani Raita','per portion')}</div></section><aside class="panel summary"><h2>${t('Review your order')}</h2><div id="estimate" aria-live="polite">${estimate(p,t)}</div><p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<div class="order-action"><button class="btn primary wide" type="submit"><span class="mobile-order-total" id="planner-total">${rupees(amount(p))} · </span>${t(s.cart?'Update cart':'Add to cart')}</button></div><p id="error" role="alert"></p></aside></form></div>`;
 }
 function empty(t,title){return `<div class="wrap page narrow"><div class="panel centered">${icon('bag')}<h1>${t(title)}</h1>${btn('/bulk-orders',t('Plan an Order'))}</div></div>`}
 function cart(t,s){
  if(!s.cart)return empty(t,'Your cart is empty.');
- return `<div class="wrap page narrow"><p class="eyebrow">${t('Order details')}</p><h1>${t('Your cart')}</h1><div class="panel"><h2>${t('Your gathering')}</h2><p>${t('Guests')} · ${s.cart.guests}</p>${estimate(s.cart,t)}<p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<div class="actions">${btn('/checkout',t('Continue to checkout'))}${btn('/bulk-orders',t('Edit menu'),'light')}<button id="remove" class="plain">${t('Remove order')}</button></div></div></div>`;
+ return `<div class="wrap page narrow"><p class="eyebrow">${t('Order details')}</p><h1>${t('Your cart')}</h1><div class="panel"><h2>${t('Your gathering')}</h2><p>${t('Guests')} · ${s.cart.guests}</p>${estimate(s.cart,t)}<p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<div class="actions"><div class="order-action">${btn('/checkout',t('Continue to checkout'))}</div>${btn('/bulk-orders',t('Edit menu'),'light')}<button id="remove" class="plain">${t('Remove order')}</button></div></div></div>`;
 }
 function checkout(t,s){
  if(!s.cart)return empty(t,'Your cart is empty.');
@@ -268,7 +716,7 @@ function checkout(t,s){
  <label class="span">${t('Occasion')}<select name="occasion">${occasions.map(o=>`<option value="${o}" ${o===s.fields?.occasion?'selected':''}>${t(o)}</option>`).join('')}</select></label>
  ${field('date','Event date','date',`min="${indianDate()}"`)}${field('time','Required time (IST)','time','')}
  <fieldset class="span"><legend>${t('Receive your order')}</legend><div class="radios">${['Pickup','Delivery'].map(m=>`<label><input type="radio" name="method" value="${m}" ${(m==='Delivery')===delivery?'checked':''}>${t(m)}</label>`).join('')}</div></fieldset>
- <div class="span" id="fulfil"></div><label class="span">${t('Special instructions (optional)')}<textarea name="notes" maxlength="500" rows="3">${val('notes')}</textarea></label><div class="span"><p class="note">${t('WhatsApp will open with your order. Tap Send to message the kitchen.')}</p><button class="btn primary wide" type="submit"> ${t('Order on WhatsApp')} · <span id="place-total">${rupees(amount(s.cart)+(delivery?shop.deliveryCharge:0))}</span></button><p id="error" role="alert"></p></div></div><aside class="summary panel"><h2>${t('Order summary')}</h2><div id="estimate">${estimate(s.cart,t,delivery?shop.deliveryCharge:0)}</div>${note(t)}<p class="note">${t('The kitchen will confirm availability and the final amount with you.')}</p></aside></form></div>`;
+ <div class="span" id="fulfil"></div><label class="span">${t('Special instructions (optional)')}<textarea name="notes" maxlength="500" rows="3">${val('notes')}</textarea></label><div class="span"><p class="note">${t('WhatsApp will open with your order. Tap Send to message the kitchen.')}</p><div class="order-action"><button class="btn primary wide" type="submit"> ${t('Order on WhatsApp')} · <span id="place-total">${rupees(amount(s.cart)+(delivery?shop.deliveryCharge:0))}</span></button></div><p id="error" role="alert"></p></div></div><aside class="summary panel"><h2>${t('Order summary')}</h2><div id="estimate">${estimate(s.cart,t,delivery?shop.deliveryCharge:0)}</div>${note(t)}<p class="note">${t('The kitchen will confirm availability and the final amount with you.')}</p></aside></form></div>`;
 }
 function fulfil(t,delivery,fields={}){
  if(!delivery)return `<p class="note">${esc(shop.pickupAddress)||t('Pickup address will be confirmed with your booking.')}</p>`;
@@ -295,9 +743,9 @@ let cart=restoreCart(storage(localStorage,'sf.cart',null));
 let plan=structuredClone(cart||freshPlan());
 const dish=new URLSearchParams(location.search).get('dish');
 if(sabjiIds.includes(dish)){chooseSabji(plan.items,dish);plan.extraSabjis=(plan.extraSabjis||[]).filter(id=>id!==dish)}
-if(['raita','dahi'].includes(dish)&&!plan.items[dish])plan.items[dish]=1;
+if(['raita','dahi',...premiumIds].includes(dish)&&!plan.items[dish])plan.items[dish]=1;
 let fields=storage(sessionStorage,'sf.fields',{});
-const fileCheckout=Boolean(document.body.dataset.page);
+const fileCheckout=location.protocol==='file:'||Boolean(document.body.dataset.page);
 const save=(store,k,v)=>store.setItem(k,JSON.stringify(v));
 const q=sel=>document.querySelector(sel);
 function persistFields(form){
@@ -315,19 +763,31 @@ function draw(){
   document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
   document.querySelectorAll('[data-group]').forEach(el=>el.hidden=b.dataset.filter!=='All dishes'&&el.dataset.group!==b.dataset.filter);
  });
+ if(path==='/cart'&&cart&&sessionStorage.getItem('sf.cartUpdated')){
+  const message=document.createElement('p');message.setAttribute('role','status');message.textContent=t('Cart updated.');
+  q('main h1').after(message);sessionStorage.removeItem('sf.cartUpdated');
+ }
+ const root=q('#app');
+ root.addEventListener('error',onImageError,true);
+ root.oninvalid=null;
+ root.addEventListener('invalid',onInvalid,true);
+ root.addEventListener('input',clearError);
  if(q('#planner'))bindPlanner();
  if(q('#checkout'))bindCheckout();
  if(q('#remove'))q('#remove').onclick=()=>{cart=null;plan=freshPlan();localStorage.removeItem('sf.cart');sessionStorage.removeItem('sf.request');draw()};
 
 }
+function onImageError(event){
+ const img=event.target;if(img.tagName!=='IMG')return;
+ const label=document.createElement('span');
+ label.className='photo-fallback';label.textContent=img.alt+' · '+t('Photo unavailable');img.replaceWith(label);
+}
+function onInvalid(event){event.target.setCustomValidity(t('Check this field.'))}
+function clearError(event){event.target.setCustomValidity?.('')}
 function bindPlanner(){
  const f=q('#planner');
  function update(e){
-  const oldGuests=plan.guests;
   const guests=Number(f.elements.guests.value);
-  if(e?.target.name==='guests'&&guests>0&&guests<=shop.maxGuests&&oldGuests>0){
-   f.elements.chapati.value=Math.min(500,Math.max(shop.minChapatis,Math.round(plan.items.chapati*guests/oldGuests)));
-  }
   plan={guests,items:Object.fromEntries(quantityIds.map(id=>[id,Number(f.elements[id].value)]))};
   const included=f.elements.sabji.value;
   chooseSabji(plan.items,included);
@@ -338,11 +798,23 @@ function bindPlanner(){
    if(box.disabled)box.checked=false;
    if(box.checked)plan.extraSabjis.push(box.value);
   }
+  for(const input of f.querySelectorAll('input[type=number]')){
+   const number=input.valueAsNumber;
+   input.previousElementSibling.disabled=!(number>Number(input.min));
+   input.nextElementSibling.disabled=number>=Number(input.max);
+  }
+  q('#planner-total').textContent=rupees(amount(plan))+' · ';
   q('#estimate').innerHTML=estimate(plan,t);q('#error').textContent='';
  }
  f.oninput=update;
+ f.addEventListener('focusout',e=>{
+  const input=e.target;
+  if(input.type!=='number')return;
+  input.value=Math.max(Number(input.min),Math.min(Number(input.max),Math.floor(input.valueAsNumber||0)));
+  update();
+ });
  f.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const input=b.parentElement.querySelector('input');input.value=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)+Number(b.dataset.step)));update({target:input})});
- f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}save(localStorage,'sf.cart',plan);location.assign('cart.html')};
+ f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}save(localStorage,'sf.cart',plan);sessionStorage.setItem('sf.cartUpdated','1');location.assign('cart.html')};
 }
 function bindCheckout(){
  const form=q('#checkout');
@@ -373,7 +845,6 @@ function bindCheckout(){
    const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...order,id:token.id})});
    if(!response.ok)throw new Error(response.status===429?'Too many requests. Please try again later.':response.status===400?'Please check the form and try again.':'We could not save your request. Your cart is still here. Please retry.');
    const saved=await response.json();
-   if(saved.whatsappQueued){q('#error').textContent=t('Order notification queued for the kitchen.');return}
    location.assign(whatsappOrderUrl(saved,t));
   }catch(err){
    q('#error').textContent=t(err.message?.includes('Please')?err.message:'We could not save your request. Your cart is still here. Please retry.');

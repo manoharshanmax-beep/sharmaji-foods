@@ -1,1 +1,12 @@
-{"name":"sharmaji-foods","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","dev":"node scripts/dev.mjs","test":"node --test scripts/check.test.mjs"}}
+{
+  "name": "sharmaji-foods",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test scripts/check.test.mjs",
+    "pretest": "node scripts/build.mjs",
+    "build:vercel": "node scripts/vercel.mjs"
+  }
+}

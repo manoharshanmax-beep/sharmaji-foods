@@ -1,4 +1,39 @@
-const rows = `Minimum chapati order|குறைந்தபட்ச சப்பாத்தி எண்ணிக்கை|चपातियों का न्यूनतम ऑर्डर
+import {products} from './config.js';
+const rows = `Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
+Premium Sabjis|சிறப்பு சப்ஜிகள்|प्रीमियम सब्ज़ियाँ
+Understanding Our Menu|உணவுப் பட்டியலைப் புரிந்துகொள்வோம்|हमारे व्यंजन समझें
+What is Chapati?|சப்பாத்தி என்றால் என்ன?|चपाती क्या है?
+What is Sabji?|சப்ஜி என்றால் என்ன?|सब्ज़ी क्या है?
+What is Complimentary Sabji?|இலவச சப்ஜி என்றால் என்ன?|मुफ़्त सब्ज़ी क्या है?
+What is Premium Sabji?|சிறப்பு சப்ஜி என்றால் என்ன?|प्रीमियम सब्ज़ी क्या है?
+What is Dahi?|தஹி என்றால் என்ன?|दही क्या है?
+What is Raita?|ராய்த்தா என்றால் என்ன?|रायता क्या है?
+A soft wheat flatbread, also called roti.|கோதுமையால் செய்யப்படும் மென்மையான ரொட்டி.|गेहूँ की मुलायम रोटी को चपाती भी कहते हैं।
+A cooked vegetable dish or curry eaten with roti. Our selection also includes lentils.|ரொட்டியுடன் சாப்பிடும் காய்கறிக் கறி அல்லது குழம்பு. எங்கள் பட்டியலில் பருப்பும் உள்ளது.|रोटी के साथ खाई जाने वाली सूखी या तरी वाली सब्ज़ी। हमारे विकल्पों में दाल भी है।
+One regular sabji is included with your chapati order.|சப்பாத்தி ஆர்டருடன் ஒரு வழக்கமான சப்ஜி இலவசம்.|आपके चपाती ऑर्डर में एक सामान्य सब्ज़ी मुफ़्त है।
+Matar Paneer and Mix Veg are priced separately.|மட்டர் பனீர் மற்றும் மிக்ஸ் வெஜ் தனிக் கட்டணத்தில் கிடைக்கும்.|मटर पनीर और मिक्स वेज के दाम अलग हैं।
+Plain Indian curd made from milk.|பாலை உறையவைத்துச் செய்யப்படும் தயிர்.|दूध जमाकर बनाया गया सादा दही।
+Curd mixed with traditional seasonings.|பாரம்பரிய மசாலா சேர்த்த தயிர்.|पारंपरिक मसालों के साथ मिलाया गया दही।
+Know More|மேலும் அறிய|और जानें
+Vegetarian|சைவம்|शाकाहारी
+Illustrative photos|மாதிரிப் படங்கள்|सांकेतिक तस्वीरें
+Photo unavailable|படம் கிடைக்கவில்லை|तस्वीर उपलब्ध नहीं है
+Traditional preparation|பாரம்பரிய செய்முறை|पारंपरिक विधि
+Region|பகுதி|क्षेत्र
+North India|வட இந்தியா|उत्तर भारत
+Rajasthan|ராஜஸ்தான்|राजस्थान
+Across India|இந்தியா முழுவதும்|पूरे भारत में
+Pairs with|இதனுடன் சாப்பிடலாம்|इसके साथ परोसें
+Kitchen notes|சமையலறைக் குறிப்புகள்|रसोई से जानकारी
+Contains wheat.|கோதுமை உள்ளது.|गेहूँ शामिल है।
+Contains milk.|பால் உள்ளது.|दूध शामिल है।
+Ask about ingredients and shared utensils if you have an allergy. Confirm spice level and serving size with the kitchen.|ஒவ்வாமை இருந்தால் சேர்மானங்கள், பகிரப்படும் பாத்திரங்கள் குறித்துக் கேளுங்கள். காரத்தின் அளவு, பரிமாறும் அளவை சமையலறையுடன் உறுதிசெய்யுங்கள்.|एलर्जी हो तो सामग्री और साझा बर्तनों के बारे में पूछें। तीखापन और परोस की मात्रा रसोई से पक्की करें।
+Review your order|ஆர்டரைச் சரிபார்க்கவும்|अपना ऑर्डर जाँचें
+Price|விலை|कीमत
+Included or extra|இலவசம் அல்லது கூடுதல்|मुफ़्त या अतिरिक्त
+Cart updated.|கூடை புதுப்பிக்கப்பட்டது.|कार्ट अपडेट हो गया।
+Check this field.|இந்த விவரத்தைச் சரிபார்க்கவும்.|यह जानकारी जाँचें।
+Minimum chapati order|குறைந்தபட்ச சப்பாத்தி எண்ணிக்கை|चपातियों का न्यूनतम ऑर्डर
 Extra sabji|கூடுதல் சப்ஜி|अतिरिक्त सब्ज़ी
 Additional sabjis (optional)|கூடுதல் சப்ஜிகள் (விருப்பம்)|अतिरिक्त सब्ज़ियाँ (वैकल्पिक)
 Order on WhatsApp|வாட்ஸ்ஆப்பில் ஆர்டர் செய்யுங்கள்|WhatsApp पर ऑर्डर करें
@@ -135,4 +170,7 @@ Please check the form and try again.|விவரங்களைச் சரி
 Too many requests. Please try again later.|அதிக கோரிக்கைகள். சிறிது நேரம் கழித்து முயலுங்கள்.|कई अनुरोध आ चुके हैं। कुछ देर बाद कोशिश करें।
 Skip to content|உள்ளடக்கத்துக்குச் செல்ல|मुख्य सामग्री पर जाएँ`;
 const dictionary = Object.fromEntries(rows.split('\n').map(row => { const [en,ta,hi]=row.split('|'); return [en,{en,ta,hi}]; }));
+for (const product of Object.values(products)) {
+ for (const [en,ta,hi] of [product.name,product.plain,product.description,product.ingredients]) dictionary[en]={en,ta,hi};
+}
 export const translate = (lang,key) => dictionary[key]?.[lang] || key;

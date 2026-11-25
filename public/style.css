@@ -1043,3 +1043,45 @@ html:not([lang="en"]) h3 {
   background: #eee3cc;
   font-size: 3rem;
 }
+
+.menu-group,.food-guide {margin-block:2rem}
+.menu-group h2 {text-align:left;margin-bottom:1rem}
+.dish-info>div,.columns>*,.panel,fieldset,.choice>div {min-width:0}
+.dish-info {align-items:start}
+.veg {color:#37603c}
+.dish-details {margin:.65rem 0;color:var(--wine);font-size:1rem}
+.dish-details summary {cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.dish-details p {color:var(--ink);font-size:1rem}
+.food-guide dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.2rem}
+.food-guide dt {font-weight:bold}.food-guide dd {margin:.3rem 0}
+.choice img {width:56px;height:46px;object-fit:cover;border-radius:4px}
+.choice .counter {flex-shrink:0}
+.counter button:disabled {opacity:.36;cursor:default}
+.sabji-option {transition:background-color .18s,border-color .18s}
+.photo-fallback {display:grid;place-items:center;padding:.5rem;background:var(--cream);text-align:center}
+[hidden] {display:none!important}
+fieldset {max-width:100%}
+.dish-info,.choice,.line-items,.food-guide,.field-grid {overflow-wrap:anywhere}
+@media(max-width:580px){
+ .feature .menu-cards .dish-image {height:100%}
+ .choice {flex-wrap:wrap}
+ .brand {white-space:normal}
+ .line-items b {overflow-wrap:normal}
+}
+h1,h2,h3 {overflow-wrap:anywhere}
+@media (max-width:580px){
+ .menu-cards .dish-image,.feature .menu-cards .dish-image {height:auto;aspect-ratio:1;align-self:start}
+}
+
+.mobile-order-total {display:none}
+@media (max-width:800px){
+ .order-action {
+  position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);
+  padding:8px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  border-top:1px solid var(--line);box-shadow:0 -3px 14px #38211612;
+ }
+ .order-action .btn {width:100%;min-height:46px;gap:.25em}
+ .mobile-order-total {display:inline}
+ body:has(.order-action) .footer {padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ html:has(.order-action) {scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}

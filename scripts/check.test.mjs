@@ -17,7 +17,7 @@ const booking=()=>({id:crypto.randomUUID(),name:'Kitchen test',phone:'9000000000
 test('booking, price calculation, optional curd, delivery and idempotence',async()=>{
  const env=database(),o=booking();o.method='Delivery';o.address='Test address';o.plan.items.dahi=3;o.plan.items.raita=2;o.total=1;
  const result=await orderEndpoint(request(o),env);assert.equal(result.status,201);
- assert.equal((await result.json()).total,870);
+ assert.equal((await result.json()).total,495);
  assert.equal((await orderEndpoint(request(o),env)).status,200);
  assert.equal((await orderEndpoint(request({...o,name:'Changed'}),env)).status,409);
  assert.equal(env.db.prepare('select count(*) as n from bookings').get().n,1);
@@ -48,11 +48,11 @@ test('all pages and internal assets resolve, including translated checkout and W
 });
 test('each free sabji and both add-ons appear in the kitchen WhatsApp draft',async()=>{
  for(const id of ['lauki','aloo','gobi']){
-  const o=booking();o.plan.items={chapati:15,lauki:0,aloo:0,gobi:0,dahi:1,raita:1};o.plan.items[id]=15;
+  const o=booking();o.plan.items={...o.plan.items,aloo:0,dahi:1,raita:1};o.plan.items[id]=15;
   const result=await orderEndpoint(request(o),database());assert.equal(result.status,201);
   const saved=await result.json();assert.equal(saved.total,410);
   const msg=new URL(whatsappOrderUrl(saved)).searchParams.get('text');
-  assert.ok(msg.includes('Complimentary'));assert.ok(msg.includes('Dahi packet × 1'));assert.ok(msg.includes('Raita × 1'));assert.ok(msg.includes('₹410'));
+  assert.ok(msg.includes('Complimentary'));assert.ok(msg.includes('Dahi × 1'));assert.ok(msg.includes('Raita × 1'));assert.ok(msg.includes('₹410'));
  }
 });
 test('configured WhatsApp API targets the kitchen once on retry',async()=>{
@@ -78,4 +78,41 @@ test('minimum chapatis and per-variety pricing are enforced by the booking API',
  for(const bad of [['aloo'],['lauki','lauki'],['unknown']]){
   o.plan.extraSabjis=bad;assert.equal((await orderEndpoint(request(o),database())).status,400);
  }
+});
+test('all nine free options, two paid premium options and Vercel validation',async()=>{
+ const {default:handler}=await import('../api/orders.js');
+ const {sabjiIds,chooseSabji}=await import('../public/model.js');
+ const call=body=>{
+  const res={setHeader(){},status(code){this.code=code;return this},json(data){this.data=data;return this}};
+  handler({method:'POST',headers:{'content-type':'application/json'},body},res);
+  return res;
+ };
+ assert.equal(sabjiIds.length,9);
+ for(const id of sabjiIds){
+  const o=booking();assert.equal(o.plan.guests,1);assert.equal(o.plan.items.chapati,15);
+  chooseSabji(o.plan.items,id);
+  o.plan.extraSabjis=sabjiIds.filter(key=>key!==id);
+  Object.assign(o.plan.items,{paneer:1,'mix-veg':1,dahi:2,raita:1});
+  const result=call({...o,total:1,prices:{paneer:0}});
+  assert.equal(result.code,200);assert.equal(result.data.total,1780);
+  o.plan.extraSabjis=['paneer'];assert.equal(call(o).code,400);
+  o.plan.extraSabjis=[];chooseSabji(o.plan.items,'mix-veg');assert.equal(call(o).code,400);
+ }
+});
+test('saved legacy carts retain quantities and complimentary selection',async()=>{
+ const {restoreCart,amount}=await import('../public/model.js');
+ const old={guests:10,items:{chapati:30,gobi:30,aloo:0,lauki:0,raita:2,dahi:3},extraSabjis:['aloo','lauki']};
+ const migrated=restoreCart(old);
+ assert.equal(migrated.items.gobi,30);assert.equal(migrated.items.paneer,0);
+ assert.equal(migrated.guests,10);assert.equal(amount(migrated),1030);
+ delete old.items.raita;assert.equal(restoreCart(old).items.raita,0);
+});
+
+test('retired sabji is removed from saved carts and the free slot stays free',async()=>{
+ const {restoreCart,amount}=await import('../public/model.js');
+ const old=freshPlan();old.items.ker=15;old.items.aloo=0;old.extraSabjis=['gobi'];
+ const cart=restoreCart(old);assert.equal(cart.items.gobi,15);assert.deepEqual(cart.extraSabjis,[]);
+ assert.equal(amount(cart),375);
+ old.items.aloo=15;old.items.ker=0;old.extraSabjis=['ker','gobi'];
+ assert.deepEqual(restoreCart(old).extraSabjis,['gobi']);
 });

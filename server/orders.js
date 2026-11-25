@@ -1,7 +1,7 @@
 import {shop} from '../public/config.js';
 import {dishes,occasions,futureEvent,orderTotal,validPlan,summary,sabjiIds} from '../public/model.js';
 const reply=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store'}});
-function parseOrder(raw){
+export function parseOrder(raw){
  if(!raw||typeof raw!=='object'||typeof raw.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(raw.id)||!validPlan(raw.plan))return null;
  const order={id:raw.id,plan:{guests:raw.plan.guests,items:Object.fromEntries(dishes.map(([id])=>[id,raw.plan.items[id]]))}};
  for(const [key,max] of Object.entries({name:80,phone:18,occasion:40,date:10,time:5,method:10,area:120,address:300,notes:500})){
