@@ -1,11 +1,11 @@
 export const products = {
   "chapati": {
     "group": "Chapatis",
-    "price": 25,
+    "price": 20,
     "name": [
-      "Chapati",
-      "சப்பாத்தி",
-      "चपाती"
+      "Normal Chapati",
+      "சாதா சப்பாத்தி",
+      "सादी चपाती"
     ],
     "plain": [
       "Whole-wheat flatbread",
@@ -27,8 +27,8 @@ export const products = {
     "pair": "aloo"
   },
   "lauki": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 100,
     "name": [
       "Lauki Sabji",
       "லௌகி சப்ஜி",
@@ -57,32 +57,32 @@ export const products = {
     "group": "Sabjis",
     "price": 0,
     "name": [
-      "Aloo Sabji",
-      "ஆலு சப்ஜி",
-      "आलू की सब्ज़ी"
+      "Aloo Tamatar Sabji",
+      "ஆலு தக்காளி சப்ஜி",
+      "आलू टमाटर की सब्ज़ी"
     ],
     "plain": [
-      "Potato curry",
-      "உருளைக்கிழங்கு கறி",
-      "मसालेदार आलू"
+      "Potato and tomato curry",
+      "உருளைக்கிழங்கு தக்காளிக் குழம்பு",
+      "आलू और टमाटर की तरी"
     ],
     "description": [
-      "Tender pieces of potato carry the warm, savoury flavour of homestyle masala.",
-      "மென்மையான உருளைக்கிழங்குத் துண்டுகளில் வீட்டு மசாலாவின் மணம் நிறைந்திருக்கும்.",
-      "नरम आलू के टुकड़ों में घरेलू मसाले का स्वाद अच्छी तरह घुलता है।"
+      "Soft potatoes simmered in a tangy tomato gravy.",
+      "தக்காளிக் குழம்பில் வெந்த மென்மையான உருளைக்கிழங்கு.",
+      "खट्टी टमाटर की तरी में पके मुलायम आलू।"
     ],
     "ingredients": [
-      "Potatoes, masala",
-      "உருளைக்கிழங்கு, மசாலா",
-      "आलू, मसाले"
+      "Potatoes, tomatoes, spices",
+      "உருளைக்கிழங்கு, தக்காளி, மசாலா",
+      "आलू, टमाटर, मसाले"
     ],
     "region": "North India",
     "allergen": "",
     "pair": "chapati"
   },
   "gobi": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Gobi Sabji",
       "கோபி சப்ஜி",
@@ -108,8 +108,8 @@ export const products = {
     "pair": "chapati"
   },
   "bhindi": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 100,
     "name": [
       "Bhindi Sabji",
       "பிண்டி சப்ஜி",
@@ -135,8 +135,8 @@ export const products = {
     "pair": "chapati"
   },
   "karela": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Karela Sabji",
       "கரேலா சப்ஜி",
@@ -189,8 +189,8 @@ export const products = {
     "pair": "chapati"
   },
   "gatte": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Gatte Ki Sabji",
       "கட்டே கி சப்ஜி",
@@ -213,33 +213,6 @@ export const products = {
     ],
     "region": "Rajasthan",
     "allergen": "Contains milk.",
-    "pair": "chapati"
-  },
-  "papad": {
-    "group": "Sabjis",
-    "price": 0,
-    "name": [
-      "Papad Ki Sabji",
-      "பாப்பட் கி சப்ஜி",
-      "पापड़ की सब्ज़ी"
-    ],
-    "plain": [
-      "Papad curry",
-      "அப்பளக் குழம்பு",
-      "पापड़ की तरी"
-    ],
-    "description": [
-      "Pieces of thin papad soften in spiced gravy and soak up its flavour.",
-      "மெல்லிய அப்பளத் துண்டுகள் மசாலாக் குழம்பில் ஊறி மென்மையாகும்.",
-      "पापड़ के पतले टुकड़े मसालेदार तरी में नरम होकर उसका स्वाद सोखते हैं।"
-    ],
-    "ingredients": [
-      "Papad, spiced gravy",
-      "அப்பளம், மசாலாக் குழம்பு",
-      "पापड़, मसालेदार तरी"
-    ],
-    "region": "Rajasthan",
-    "allergen": "",
     "pair": "chapati"
   },
   "aloo-pyaz": {
@@ -352,7 +325,7 @@ export const products = {
   },
   "raita": {
     "group": "Sides",
-    "price": 25,
+    "price": 100,
     "name": [
       "Rajasthani Raita",
       "ராஜஸ்தானி ராய்த்தா",
@@ -376,6 +349,195 @@ export const products = {
     "region": "Rajasthan",
     "allergen": "Contains milk.",
     "pair": "chapati"
+  },
+  "aloo-paratha": {
+    "group": "Parathas",
+    "price": 60,
+    "name": [
+      "Aloo Paratha",
+      "ஆலு பராத்தா",
+      "आलू पराठा"
+    ],
+    "plain": [
+      "Potato-stuffed flatbread",
+      "உருளைக்கிழங்கு அடைத்த ரொட்டி",
+      "आलू भरी रोटी"
+    ],
+    "description": [
+      "Wheat dough wraps around spiced mashed potatoes. The bread is rolled out and griddle-roasted, with a soft savoury centre and toasted spots.",
+      "கோதுமை மாவிற்குள் மசாலா உருளைக்கிழங்கை வைத்து தேய்த்து தவாவில் சுடுவார்கள். உள்ளே மென்மையாக இருக்கும்.",
+      "गेहूँ की लोई में मसालेदार मसला आलू भरकर बेलते हैं और तवे पर सेंकते हैं। बीच का हिस्सा नरम रहता है।"
+    ],
+    "ingredients": [
+      "Wheat flour, potato, spices",
+      "கோதுமை மாவு, உருளைக்கிழங்கு, மசாலா",
+      "गेहूँ का आटा, आलू, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat.",
+    "pair": "dahi"
+  },
+  "saadha-paratha": {
+    "group": "Parathas",
+    "price": 40,
+    "name": [
+      "Saadha Paratha",
+      "சாதா பராத்தா",
+      "सादा पराठा"
+    ],
+    "plain": [
+      "Plain layered wheat flatbread",
+      "அடுக்கு கோதுமை ரொட்டி",
+      "परतदार गेहूँ की रोटी"
+    ],
+    "description": [
+      "Folded wheat dough forms soft layers that pull apart easily. The plain, golden-brown bread is ideal for scooping up a spoonful of curry.",
+      "மடித்த கோதுமை மாவைச் சுடுவதால் எளிதில் பிரியும் மென்மையான அடுக்குகள் உருவாகும். குழம்புடன் சாப்பிட ஏற்றது.",
+      "गेहूँ का आटा मोड़कर सेंकने से मुलायम परतें बनती हैं। सुनहरे पराठे का टुकड़ा तोड़कर सब्ज़ी के साथ खाएँ।"
+    ],
+    "ingredients": [
+      "Wheat flour, water",
+      "கோதுமை மாவு, தண்ணீர்",
+      "गेहूँ का आटा, पानी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat.",
+    "pair": "dahi"
+  },
+  "ghee-chapati": {
+    "group": "Chapatis",
+    "price": 25,
+    "name": [
+      "Ghee Chapati",
+      "நெய் சப்பாத்தி",
+      "घी चपाती"
+    ],
+    "plain": [
+      "Wheat flatbread with ghee",
+      "நெய் தடவிய கோதுமை ரொட்டி",
+      "घी लगी रोटी"
+    ],
+    "description": [
+      "A soft chapati brushed with fragrant ghee after roasting.",
+      "சுட்ட சப்பாத்தியில் மணமிக்க நெய் தடவப்படுகிறது.",
+      "तवे पर सिकी मुलायम चपाती पर घी लगाया जाता है।"
+    ],
+    "ingredients": [
+      "Wheat flour, ghee",
+      "கோதுமை மாவு, நெய்",
+      "गेहूँ का आटा, घी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "aloo"
+  },
+  "ghee-aloo-paratha": {
+    "group": "Parathas",
+    "price": 80,
+    "name": [
+      "Aloo Paratha with Ghee",
+      "நெய் ஆலு பராத்தா",
+      "घी वाला आलू पराठा"
+    ],
+    "plain": [
+      "Potato flatbread with ghee",
+      "நெய் உருளைக்கிழங்கு பராத்தா",
+      "घी वाला आलू पराठा"
+    ],
+    "description": [
+      "Spiced potato filling inside a griddle-roasted flatbread finished with ghee.",
+      "மசாலா உருளைக்கிழங்கு நிரப்பி சுட்டு நெய் தடவிய பராத்தா.",
+      "मसालेदार आलू भरकर सेंका पराठा, ऊपर से घी।"
+    ],
+    "ingredients": [
+      "Wheat flour, potato, spices, ghee",
+      "கோதுமை, உருளைக்கிழங்கு, மசாலா, நெய்",
+      "गेहूँ, आलू, मसाले, घी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "dahi"
+  },
+  "besan-paratha": {
+    "group": "Parathas",
+    "price": 70,
+    "name": [
+      "Besan Paratha",
+      "கடலை மாவு பராத்தா",
+      "बेसन पराठा"
+    ],
+    "plain": [
+      "Gram flour flatbread",
+      "கடலை மாவு ரொட்டி",
+      "बेसन की रोटी"
+    ],
+    "description": [
+      "Gram flour gives this toasted savoury paratha its nutty flavour.",
+      "கடலை மாவு இந்த பராத்தாவுக்குத் தனிச் சுவை தருகிறது.",
+      "बेसन इस सिके हुए पराठे को अपना खास स्वाद देता है।"
+    ],
+    "ingredients": [
+      "Gram flour, spices",
+      "கடலை மாவு, மசாலா",
+      "बेसन, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "dahi"
+  },
+  "paneer-paratha": {
+    "group": "Parathas",
+    "price": 80,
+    "name": [
+      "Paneer Paratha",
+      "பனீர் பராத்தா",
+      "पनीर पराठा"
+    ],
+    "plain": [
+      "Cottage cheese stuffed flatbread",
+      "பனீர் அடைத்த ரொட்டி",
+      "पनीर भरी रोटी"
+    ],
+    "description": [
+      "Crumbled paneer is wrapped in wheat dough and roasted until golden.",
+      "கோதுமை மாவில் உதிர்த்த பனீர் நிரப்பி பொன்னிறமாகச் சுடப்படுகிறது.",
+      "गेहूँ की लोई में भुरभुरा पनीर भरकर सुनहरा सेंकते हैं।"
+    ],
+    "ingredients": [
+      "Wheat flour, paneer, spices",
+      "கோதுமை, பனீர், மசாலா",
+      "गेहूँ, पनीर, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "dahi"
+  },
+  "bujji": {
+    "group": "Sides",
+    "price": 50,
+    "name": [
+      "Rajasthani Bujji",
+      "ராஜஸ்தானி புஜ்ஜி",
+      "राजस्थानी बुज्जी"
+    ],
+    "plain": [
+      "Tomato and onion side",
+      "தக்காளி வெங்காயத் துணை உணவு",
+      "टमाटर प्याज़ का सलाद"
+    ],
+    "description": [
+      "Juicy chopped tomatoes, crisp red onion and cumin bring a fresh crunch to each bite.",
+      "தக்காளி, மொறுமொறுப்பான வெங்காயம், சீரகம் சேர்ந்த புத்துணர்ச்சியான துணை உணவு.",
+      "रसीले टमाटर, कुरकुरा लाल प्याज़ और जीरा मिलकर इसे ताज़ा स्वाद देते हैं।"
+    ],
+    "ingredients": [
+      "Tomato, onion, cumin",
+      "தக்காளி, வெங்காயம், சீரகம்",
+      "टमाटर, प्याज़, जीरा"
+    ],
+    "region": "Rajasthan",
+    "allergen": "",
+    "pair": "chapati"
   }
 };
 // Public business information. Use international format for phone and WhatsApp.
@@ -383,6 +545,6 @@ export const products = {
 export const shop = {
   name: 'Sharmaji Foods', samplePrices: false, maxGuests: 50, minChapatis: 15, extraSabjiPrice: 100,
   prices: Object.fromEntries(Object.entries(products).map(([id,product])=>[id,product.price])),
-  deliveryCharge: 40, deliveryAreas: [], phone: '+919626750414', whatsapp: '+919626750414', email: '',
-  pickupAddress: '', leadHours: 0, reviews: []
+  mapStyle:'https://tiles.openfreemap.org/styles/liberty', addressSearch:'https://nominatim.openstreetmap.org/search', reverseGeocoder: 'https://nominatim.openstreetmap.org/reverse', deliveryCharge: 40, deliveryAreas: [], phone: '+919626750414', whatsapp: '+919626750414', email: '',
+  pickupAddress: '', leadHours: 12, reviews: []
 };

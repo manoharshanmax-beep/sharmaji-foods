@@ -1,5 +1,56 @@
 import {products} from './config.js';
-const rows = `Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
+const rows = `Choose one paratha variety (minimum 5 pieces)|ஒரே வகை பராத்தாவைத் தேர்வு செய்யுங்கள் (குறைந்தது 5)|एक प्रकार का पराठा चुनें (कम से कम 5)
+Tomato chutney|தக்காளி சட்னி|टमाटर की चटनी
+Food category|உணவு வகை|भोजन श्रेणी
+Minimum|குறைந்தபட்சம்|न्यूनतम
+pieces|துண்டுகள்|पीस
+selected|தேர்வு செய்யப்பட்டது|चुने गए
+Add|சேர்க்கவும்|और जोड़ें
+more to continue|மேலும் சேர்த்துத் தொடரவும்|और जोड़कर आगे बढ़ें
+Minimum met|குறைந்தபட்ச அளவு நிறைவு|न्यूनतम मात्रा पूरी
+Unavailable until priced|விலை நிர்ணயித்த பின் கிடைக்கும்|कीमत तय होने पर उपलब्ध
+Refresh location|இடத்தைப் புதுப்பிக்கவும்|लोकेशन फिर से लें
+Search address|முகவரியைத் தேடுங்கள்|पता खोजें
+No results. Try a nearby street or enter the address manually.|முடிவுகள் இல்லை. அருகிலுள்ள தெருவைத் தேடவும் அல்லது முகவரியை உள்ளிடவும்.|कोई परिणाम नहीं। पास की सड़क खोजें या पता खुद भरें।
+Search unavailable. Enter your address manually.|தேடல் கிடைக்கவில்லை. முகவரியை உள்ளிடவும்.|खोज उपलब्ध नहीं है। पता खुद भरें।
+Choose one category to rebuild your previous mixed order.|முந்தைய கலப்பு ஆர்டரை மீண்டும் அமைக்க ஒரு வகையைத் தேர்வுசெய்யவும்.|पिछला मिश्रित ऑर्डर दोबारा बनाने के लिए एक श्रेणी चुनें।
+Rajasthani Bujji|ராஜஸ்தானி பஜ்ஜி|राजस्थानी बुज्जी
+Please share the price and availability of Rajasthani Bujji.|ராஜஸ்தானி பஜ்ஜியின் விலையையும் கிடைக்குமா என்பதையும் தெரிவிக்கவும்.|राजस्थानी बुज्जी की कीमत और उपलब्धता बताइए।
+Ask the kitchen for the price|விலையை சமையலறையிடம் கேளுங்கள்|रसोई से कीमत पूछें
+Paid Sabjis|கட்டண சப்ஜிகள்|अलग मूल्य वाली सब्ज़ियाँ
+Contains wheat and milk.|கோதுமை மற்றும் பால் உள்ளது.|गेहूँ और दूध शामिल हैं।
+Get address from map|வரைபடத்திலிருந்து முகவரியைப் பெறவும்|नक्शे से पता लें
+Finding address…|முகவரியைத் தேடுகிறோம்…|पता खोज रहे हैं…
+Review the address below.|கீழே உள்ள முகவரியைச் சரிபார்க்கவும்.|नीचे पता जाँचें।
+Address unavailable. Enter it below or share the pin.|முகவரி கிடைக்கவில்லை. கீழே உள்ளிடவும் அல்லது இடக் குறியைப் பகிரவும்.|पता उपलब्ध नहीं है। नीचे भरें या पिन साझा करें।
+Open in Google Maps|Google வரைபடத்தில் திறக்கவும்|Google Maps में खोलें
+Parathas|பராத்தாக்கள்|पराठे
+per piece|ஒன்றுக்கு|प्रति पीस
+South India|தென்னிந்தியா|दक्षिण भारत
+Freshly prepared, just for you! Please place your order at least one day in advance. Same-day orders are not available, as we require sufficient time to prepare your food with care.|உங்களுக்காகப் புதிதாகச் சமைக்கிறோம்! குறைந்தது ஒரு நாள் முன்னதாக ஆர்டர் செய்யுங்கள். உணவை அக்கறையுடன் தயாரிக்க நேரம் தேவை என்பதால் அதே நாளில் ஆர்டர் செய்ய முடியாது.|आपके लिए ताज़ा भोजन बनाते हैं! कृपया कम से कम एक दिन पहले ऑर्डर करें। भोजन को ध्यान से तैयार करने के लिए समय चाहिए, इसलिए उसी दिन के ऑर्डर उपलब्ध नहीं हैं।
+Choose tomorrow or later and an evening slot at least 12 hours ahead.|நாளை அல்லது அதற்குப் பிந்தைய தேதியில் குறைந்தது 12 மணி நேரத்திற்குப் பிறகான மாலை நேரத்தைத் தேர்வு செய்யுங்கள்.|कल या उसके बाद की तारीख और कम से कम 12 घंटे बाद का शाम का समय चुनें।
+Delivery location|டெலிவரி இடம்|डिलीवरी का स्थान
+Use My Current Location|எனது தற்போதைய இடத்தைப் பயன்படுத்து|मेरी वर्तमान लोकेशन लें
+Enter Address Manually|முகவரியை உள்ளிடுங்கள்|पता खुद भरें
+Delivery pin|டெலிவரி வரைபடக் குறி|डिलीवरी का मैप पिन
+Confirm delivery pin|வரைபடக் குறியை உறுதிசெய்|डिलीवरी पिन की पुष्टि करें
+Confirm your delivery pin.|டெலிவரி இடத்தை உறுதிசெய்யுங்கள்.|अपने डिलीवरी पिन की पुष्टि करें।
+Delivery pin confirmed.|டெலிவரி இடம் உறுதிசெய்யப்பட்டது.|डिलीवरी पिन की पुष्टि हो गई।
+Move the marker or tap the map, then confirm your pin.|குறியை நகர்த்தவும் அல்லது வரைபடத்தைத் தட்டவும். பின்னர் இடத்தை உறுதிசெய்யுங்கள்.|पिन खिसकाएँ या नक्शे पर टैप करें, फिर पिन की पुष्टि करें।
+House / flat number|வீடு / அடுக்குமாடி எண்|मकान / फ्लैट नंबर
+Street|தெரு|सड़क
+Area|பகுதி|इलाका
+Landmark (optional)|அடையாள இடம் (விருப்பம்)|पास का पहचान स्थल (वैकल्पिक)
+City|நகரம்|शहर
+PIN code|அஞ்சல் குறியீடு|पिन कोड
+Map unavailable. Enter your address manually.|வரைபடம் கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|नक्शा उपलब्ध नहीं है। पता खुद भरें।
+Map tiles unavailable. Verify the coordinates or enter your address manually.|வரைபட விவரம் கிடைக்கவில்லை. ஆயங்களைச் சரிபார்க்கவும் அல்லது முகவரியை உள்ளிடவும்.|नक्शा लोड नहीं हुआ। निर्देशांक जाँचें या पता खुद भरें।
+GPS is unavailable. Enter your address manually.|GPS கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|GPS उपलब्ध नहीं है। पता खुद भरें।
+Locating you…|உங்கள் இடத்தைத் தேடுகிறோம்…|आपकी लोकेशन मिल रही है…
+Approximate location. Adjust the pin before confirming.|இது தோராயமான இடம். உறுதிசெய்யும் முன் குறியைச் சரிசெய்யுங்கள்.|यह अनुमानित लोकेशन है। पुष्टि से पहले पिन ठीक करें।
+Location permission denied. Enter your address manually.|இடத்தைப் பெற அனுமதி கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|लोकेशन की अनुमति नहीं मिली। पता खुद भरें।
+Complete your delivery address.|டெலிவரி முகவரியை முழுவதுமாக உள்ளிடுங்கள்.|डिलीवरी का पूरा पता भरें।
+Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
 Premium Sabjis|சிறப்பு சப்ஜிகள்|प्रीमियम सब्ज़ियाँ
 Understanding Our Menu|உணவுப் பட்டியலைப் புரிந்துகொள்வோம்|हमारे व्यंजन समझें
 What is Chapati?|சப்பாத்தி என்றால் என்ன?|चपाती क्या है?

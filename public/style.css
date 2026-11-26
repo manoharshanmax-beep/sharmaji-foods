@@ -1085,3 +1085,18 @@ h1,h2,h3 {overflow-wrap:anywhere}
  body:has(.order-action) .footer {padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  html:has(.order-action) {scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 }
+.booking-note {margin:0;border-left:3px solid var(--wine);background:var(--cream);padding:12px 15px}
+#schedule-error:empty,#gps-status:empty {display:none}
+.delivery-location {padding:0;border:0;min-width:0}
+.delivery-location .actions {margin:12px 0}
+.delivery-location .actions button[aria-pressed="true"] {outline:2px solid var(--wine);outline-offset:-2px}
+.address-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#delivery-map {height:250px;width:100%;border-radius:6px;background:var(--cream);isolation:isolate;z-index:0}
+#coords {display:block;font-variant-numeric:tabular-nums;margin:6px 0}
+.delivery-marker span {display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--wine);border:3px solid white;box-shadow:0 1px 4px #444;transform:rotate(-45deg)}
+@media(max-width:520px){.address-fields {grid-template-columns:1fr}.delivery-location .actions {gap:8px}.delivery-location .btn {padding:8px 12px}}
+.category-set{border:0;padding:0;margin:1.5rem 0}.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.category-card{position:relative;display:flex;flex-direction:column;gap:.3rem;padding:.55rem;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:background .18s,border-color .18s}
+.category-card img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:4px}.category-card input{position:absolute;top:.45rem;right:.45rem;accent-color:var(--wine)}.category-card:has(:checked){background:var(--cream);border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.category-card:focus-within{outline:2px solid var(--wine)}.progress-box{display:grid;gap:.4rem;margin:1rem 0}.progress-box progress{width:100%;accent-color:var(--wine)}.order-action button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:480px){.category-card{padding:.4rem;font-size:.9rem;overflow-wrap:anywhere}.category-grid{gap:.3rem}}

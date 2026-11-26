@@ -9,7 +9,7 @@ Extract the ZIP and double-click index.html in the Sharmaji-Foods folder. Keep t
 Use Node.js 24. Run `npm run dev` and open http://localhost:5173. The local preview uses SQLite. Run `npm run build && npm test` to verify the site.
 
 ## Edit business details
-Update `public/config.js` for rupee prices, delivery fees, lead time, phone, WhatsApp, email, pickup address, delivery areas and approved reviews. Use the country code on phone numbers. Each order requires at least 15 chapatis at ₹25 each. One sabji variety is complimentary and each additional variety costs ₹100 per order. Dahi portions are ₹10 and raita portions ₹25. The existing delivery estimate is ₹40. Set samplePrices to false after entering the family's rates. An empty service-area list allows the kitchen to confirm coverage for each request. Reviews accept a customer name and text in English, Tamil and Hindi. Rebuild and redeploy after edits.
+Update `public/config.js` for rupee prices, delivery fees, lead time, phone, WhatsApp, email, pickup address, delivery areas and approved reviews. Use the country code on phone numbers. Choose one category per order. Plain or ghee chapati orders start at 15 pieces with one free sabji. Paratha orders require at least five pieces of a single variety and include tomato chutney. The existing delivery estimate is ₹40. Set samplePrices to false after entering the family's rates. An empty service-area list allows the kitchen to confirm coverage for each request. Reviews accept a customer name and text in English, Tamil and Hindi. Rebuild and redeploy after edits.
 
 ## Receive requests
 Owner access to the site's database viewer provides the bookings table. Each record contains the customer's contact information, event details, quantities, address, instructions, quoted prices and notification state. The date and time are in India Standard Time. Database records are private.
@@ -24,3 +24,13 @@ Import this folder as the project root. The included vercel.json builds static p
 
 ## Menu maintenance
 Product records in public/config.js hold names, descriptions, ingredients and serving categories. Text arrays use English, Tamil and Hindi in that order. The premium dishes are separately priced on every order. Regular extra charges apply once per different variety. Photos are illustrative, and text describes traditional dishes. The kitchen should confirm its recipes, allergens (including shared equipment), spice levels and portion sizes before publishing. Update the records to reflect those confirmations. Open the website through a local HTTP server for reliable cart storage across browsers.
+
+## Menu configuration and delivery
+
+Bujji uses the supplied food photograph. Its price is ₹50 per portion in public/config.js. The server calculates the bill from this catalog. Older mixed carts require a fresh category choice.
+
+Checkout uses OpenFreeMap Liberty vector tiles, with MapLibre GL JS bundled locally. The public OpenFreeMap service needs no API key, domain allowlist or customer account. Its attribution is displayed on the map. HTTPS is required for device location (localhost also works). Permissions are controlled by the customer's browser. Vercel serves HTTPS. No provider credentials need to be added for this configuration.
+
+Address search runs on explicit submission through Nominatim. Confirming a pin requests a suggested address that the customer can edit. Map and geocoding endpoints are configurable in public/config.js. Manual delivery addresses remain available during outages or permission denial. The WhatsApp draft shares only the confirmed pin.
+
+Booking starts tomorrow in Asia/Kolkata with at least 12 hours of preparation. Half-hour slots run from 18:00 to 23:00 IST.

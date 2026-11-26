@@ -7,7 +7,7 @@ function localLinks(html){
  return html.replace(/href="(\/[^"]*)"/g,(original,url)=>{
   const [path,query]=url.split('?');
   return filenames[path]?'href="'+filenames[path]+(query?'?'+query:'')+'"':original;
- }).replaceAll('src="/images/','src="public/images/');
+ }).replaceAll('="/vendor/','="public/vendor/').replaceAll('src="/images/','src="public/images/');
 }
 function plainScript(text){
  return text.replace(/^import .+;\r?\n/gm,'').replace(/^export \{.+\};\r?\n/gm,'').replace(/^export /gm,'');

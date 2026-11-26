@@ -1,15 +1,19 @@
 import {shop} from '../public/config.js';
-import {dishes,occasions,futureEvent,orderTotal,validPlan,summary,sabjiIds} from '../public/model.js';
+import {dishes,occasions,futureEvent,orderTotal,validPlan,summary,sabjiIds,validDelivery,formatAddress} from '../public/model.js';
 const reply=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store'}});
 export function parseOrder(raw){
  if(!raw||typeof raw!=='object'||typeof raw.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(raw.id)||!validPlan(raw.plan))return null;
- const order={id:raw.id,plan:{guests:raw.plan.guests,items:Object.fromEntries(dishes.map(([id])=>[id,raw.plan.items[id]]))}};
- for(const [key,max] of Object.entries({name:80,phone:18,occasion:40,date:10,time:5,method:10,area:120,address:300,notes:500})){
+ const order={id:raw.id,plan:{category:raw.plan.category,guests:raw.plan.guests,items:Object.fromEntries(dishes.map(([id])=>[id,raw.plan.items[id]]))}};
+ for(const [key,max] of Object.entries({name:80,phone:18,occasion:40,date:10,time:5,method:10,area:120,address:700,notes:500})){
   const v=raw[key]??'';if(typeof v!=='string'||v.length>max)return null;
   order[key]=v.trim();
  }
  if(!order.name||!/^(?:\+?91)?[6-9]\d{9}$/.test(order.phone.replace(/[\s()-]/g,''))||!occasions.includes(order.occasion)||!['Pickup','Delivery'].includes(order.method))return null;
- if(order.method==='Delivery'&&(!order.address||(shop.deliveryAreas.length&&!shop.deliveryAreas.includes(order.area))))return null;
+ if(order.method==='Delivery'){
+  if(!validDelivery(raw)||(shop.deliveryAreas.length&&!shop.deliveryAreas.includes(order.area)))return null;
+  order.address=formatAddress(raw);
+  if(raw.locationMode==='gps')order.pin={lat:raw.pin.lat,lng:raw.pin.lng};
+ }
  if(order.method==='Pickup'){order.area='';order.address=''}
  if(raw.plan.extraSabjis?.length)order.plan.extraSabjis=sabjiIds.filter(id=>raw.plan.extraSabjis.includes(id));
  order.extraSabjiPrice=shop.extraSabjiPrice;
@@ -52,7 +56,7 @@ export async function orderEndpoint(request,env){
    if(!row)return null;
    if(row.actor!==actor)return reply({error:'reference conflict'},409);
    const stored=JSON.parse(row.details);
-   for(const k of ['name','phone','occasion','date','time','method','area','address','notes','plan'])if(JSON.stringify(stored[k])!==JSON.stringify(order[k]))return reply({error:'reference conflict'},409);
+   for(const k of ['name','phone','occasion','date','time','method','area','address','notes','pin','plan'])if(JSON.stringify(stored[k])!==JSON.stringify(order[k]))return reply({error:'reference conflict'},409);
    return reply({...stored,whatsappQueued:row.notification==='whatsapp_accepted'})};
   const existing=await prior();if(existing)return existing;
   if(!futureEvent(order.date,order.time))return reply({error:'event time'},400);

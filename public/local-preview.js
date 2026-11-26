@@ -3,16 +3,16 @@ function localLinks(html){
  return html.replace(/href="(\/[^"]*)"/g,(original,url)=>{
   const [path,query]=url.split('?');
   return filenames[path]?'href="'+filenames[path]+(query?'?'+query:'')+'"':original;
- }).replaceAll('src="/images/','src="public/images/');
+ }).replaceAll('="/vendor/','="public/vendor/').replaceAll('src="/images/','src="public/images/');
 }
 const products = {
   "chapati": {
     "group": "Chapatis",
-    "price": 25,
+    "price": 20,
     "name": [
-      "Chapati",
-      "சப்பாத்தி",
-      "चपाती"
+      "Normal Chapati",
+      "சாதா சப்பாத்தி",
+      "सादी चपाती"
     ],
     "plain": [
       "Whole-wheat flatbread",
@@ -34,8 +34,8 @@ const products = {
     "pair": "aloo"
   },
   "lauki": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 100,
     "name": [
       "Lauki Sabji",
       "லௌகி சப்ஜி",
@@ -64,32 +64,32 @@ const products = {
     "group": "Sabjis",
     "price": 0,
     "name": [
-      "Aloo Sabji",
-      "ஆலு சப்ஜி",
-      "आलू की सब्ज़ी"
+      "Aloo Tamatar Sabji",
+      "ஆலு தக்காளி சப்ஜி",
+      "आलू टमाटर की सब्ज़ी"
     ],
     "plain": [
-      "Potato curry",
-      "உருளைக்கிழங்கு கறி",
-      "मसालेदार आलू"
+      "Potato and tomato curry",
+      "உருளைக்கிழங்கு தக்காளிக் குழம்பு",
+      "आलू और टमाटर की तरी"
     ],
     "description": [
-      "Tender pieces of potato carry the warm, savoury flavour of homestyle masala.",
-      "மென்மையான உருளைக்கிழங்குத் துண்டுகளில் வீட்டு மசாலாவின் மணம் நிறைந்திருக்கும்.",
-      "नरम आलू के टुकड़ों में घरेलू मसाले का स्वाद अच्छी तरह घुलता है।"
+      "Soft potatoes simmered in a tangy tomato gravy.",
+      "தக்காளிக் குழம்பில் வெந்த மென்மையான உருளைக்கிழங்கு.",
+      "खट्टी टमाटर की तरी में पके मुलायम आलू।"
     ],
     "ingredients": [
-      "Potatoes, masala",
-      "உருளைக்கிழங்கு, மசாலா",
-      "आलू, मसाले"
+      "Potatoes, tomatoes, spices",
+      "உருளைக்கிழங்கு, தக்காளி, மசாலா",
+      "आलू, टमाटर, मसाले"
     ],
     "region": "North India",
     "allergen": "",
     "pair": "chapati"
   },
   "gobi": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Gobi Sabji",
       "கோபி சப்ஜி",
@@ -115,8 +115,8 @@ const products = {
     "pair": "chapati"
   },
   "bhindi": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 100,
     "name": [
       "Bhindi Sabji",
       "பிண்டி சப்ஜி",
@@ -142,8 +142,8 @@ const products = {
     "pair": "chapati"
   },
   "karela": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Karela Sabji",
       "கரேலா சப்ஜி",
@@ -196,8 +196,8 @@ const products = {
     "pair": "chapati"
   },
   "gatte": {
-    "group": "Sabjis",
-    "price": 0,
+    "group": "Paid Sabjis",
+    "price": 150,
     "name": [
       "Gatte Ki Sabji",
       "கட்டே கி சப்ஜி",
@@ -220,33 +220,6 @@ const products = {
     ],
     "region": "Rajasthan",
     "allergen": "Contains milk.",
-    "pair": "chapati"
-  },
-  "papad": {
-    "group": "Sabjis",
-    "price": 0,
-    "name": [
-      "Papad Ki Sabji",
-      "பாப்பட் கி சப்ஜி",
-      "पापड़ की सब्ज़ी"
-    ],
-    "plain": [
-      "Papad curry",
-      "அப்பளக் குழம்பு",
-      "पापड़ की तरी"
-    ],
-    "description": [
-      "Pieces of thin papad soften in spiced gravy and soak up its flavour.",
-      "மெல்லிய அப்பளத் துண்டுகள் மசாலாக் குழம்பில் ஊறி மென்மையாகும்.",
-      "पापड़ के पतले टुकड़े मसालेदार तरी में नरम होकर उसका स्वाद सोखते हैं।"
-    ],
-    "ingredients": [
-      "Papad, spiced gravy",
-      "அப்பளம், மசாலாக் குழம்பு",
-      "पापड़, मसालेदार तरी"
-    ],
-    "region": "Rajasthan",
-    "allergen": "",
     "pair": "chapati"
   },
   "aloo-pyaz": {
@@ -359,7 +332,7 @@ const products = {
   },
   "raita": {
     "group": "Sides",
-    "price": 25,
+    "price": 100,
     "name": [
       "Rajasthani Raita",
       "ராஜஸ்தானி ராய்த்தா",
@@ -383,6 +356,195 @@ const products = {
     "region": "Rajasthan",
     "allergen": "Contains milk.",
     "pair": "chapati"
+  },
+  "aloo-paratha": {
+    "group": "Parathas",
+    "price": 60,
+    "name": [
+      "Aloo Paratha",
+      "ஆலு பராத்தா",
+      "आलू पराठा"
+    ],
+    "plain": [
+      "Potato-stuffed flatbread",
+      "உருளைக்கிழங்கு அடைத்த ரொட்டி",
+      "आलू भरी रोटी"
+    ],
+    "description": [
+      "Wheat dough wraps around spiced mashed potatoes. The bread is rolled out and griddle-roasted, with a soft savoury centre and toasted spots.",
+      "கோதுமை மாவிற்குள் மசாலா உருளைக்கிழங்கை வைத்து தேய்த்து தவாவில் சுடுவார்கள். உள்ளே மென்மையாக இருக்கும்.",
+      "गेहूँ की लोई में मसालेदार मसला आलू भरकर बेलते हैं और तवे पर सेंकते हैं। बीच का हिस्सा नरम रहता है।"
+    ],
+    "ingredients": [
+      "Wheat flour, potato, spices",
+      "கோதுமை மாவு, உருளைக்கிழங்கு, மசாலா",
+      "गेहूँ का आटा, आलू, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat.",
+    "pair": "dahi"
+  },
+  "saadha-paratha": {
+    "group": "Parathas",
+    "price": 40,
+    "name": [
+      "Saadha Paratha",
+      "சாதா பராத்தா",
+      "सादा पराठा"
+    ],
+    "plain": [
+      "Plain layered wheat flatbread",
+      "அடுக்கு கோதுமை ரொட்டி",
+      "परतदार गेहूँ की रोटी"
+    ],
+    "description": [
+      "Folded wheat dough forms soft layers that pull apart easily. The plain, golden-brown bread is ideal for scooping up a spoonful of curry.",
+      "மடித்த கோதுமை மாவைச் சுடுவதால் எளிதில் பிரியும் மென்மையான அடுக்குகள் உருவாகும். குழம்புடன் சாப்பிட ஏற்றது.",
+      "गेहूँ का आटा मोड़कर सेंकने से मुलायम परतें बनती हैं। सुनहरे पराठे का टुकड़ा तोड़कर सब्ज़ी के साथ खाएँ।"
+    ],
+    "ingredients": [
+      "Wheat flour, water",
+      "கோதுமை மாவு, தண்ணீர்",
+      "गेहूँ का आटा, पानी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat.",
+    "pair": "dahi"
+  },
+  "ghee-chapati": {
+    "group": "Chapatis",
+    "price": 25,
+    "name": [
+      "Ghee Chapati",
+      "நெய் சப்பாத்தி",
+      "घी चपाती"
+    ],
+    "plain": [
+      "Wheat flatbread with ghee",
+      "நெய் தடவிய கோதுமை ரொட்டி",
+      "घी लगी रोटी"
+    ],
+    "description": [
+      "A soft chapati brushed with fragrant ghee after roasting.",
+      "சுட்ட சப்பாத்தியில் மணமிக்க நெய் தடவப்படுகிறது.",
+      "तवे पर सिकी मुलायम चपाती पर घी लगाया जाता है।"
+    ],
+    "ingredients": [
+      "Wheat flour, ghee",
+      "கோதுமை மாவு, நெய்",
+      "गेहूँ का आटा, घी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "aloo"
+  },
+  "ghee-aloo-paratha": {
+    "group": "Parathas",
+    "price": 80,
+    "name": [
+      "Aloo Paratha with Ghee",
+      "நெய் ஆலு பராத்தா",
+      "घी वाला आलू पराठा"
+    ],
+    "plain": [
+      "Potato flatbread with ghee",
+      "நெய் உருளைக்கிழங்கு பராத்தா",
+      "घी वाला आलू पराठा"
+    ],
+    "description": [
+      "Spiced potato filling inside a griddle-roasted flatbread finished with ghee.",
+      "மசாலா உருளைக்கிழங்கு நிரப்பி சுட்டு நெய் தடவிய பராத்தா.",
+      "मसालेदार आलू भरकर सेंका पराठा, ऊपर से घी।"
+    ],
+    "ingredients": [
+      "Wheat flour, potato, spices, ghee",
+      "கோதுமை, உருளைக்கிழங்கு, மசாலா, நெய்",
+      "गेहूँ, आलू, मसाले, घी"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "dahi"
+  },
+  "besan-paratha": {
+    "group": "Parathas",
+    "price": 70,
+    "name": [
+      "Besan Paratha",
+      "கடலை மாவு பராத்தா",
+      "बेसन पराठा"
+    ],
+    "plain": [
+      "Gram flour flatbread",
+      "கடலை மாவு ரொட்டி",
+      "बेसन की रोटी"
+    ],
+    "description": [
+      "Gram flour gives this toasted savoury paratha its nutty flavour.",
+      "கடலை மாவு இந்த பராத்தாவுக்குத் தனிச் சுவை தருகிறது.",
+      "बेसन इस सिके हुए पराठे को अपना खास स्वाद देता है।"
+    ],
+    "ingredients": [
+      "Gram flour, spices",
+      "கடலை மாவு, மசாலா",
+      "बेसन, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "",
+    "pair": "dahi"
+  },
+  "paneer-paratha": {
+    "group": "Parathas",
+    "price": 80,
+    "name": [
+      "Paneer Paratha",
+      "பனீர் பராத்தா",
+      "पनीर पराठा"
+    ],
+    "plain": [
+      "Cottage cheese stuffed flatbread",
+      "பனீர் அடைத்த ரொட்டி",
+      "पनीर भरी रोटी"
+    ],
+    "description": [
+      "Crumbled paneer is wrapped in wheat dough and roasted until golden.",
+      "கோதுமை மாவில் உதிர்த்த பனீர் நிரப்பி பொன்னிறமாகச் சுடப்படுகிறது.",
+      "गेहूँ की लोई में भुरभुरा पनीर भरकर सुनहरा सेंकते हैं।"
+    ],
+    "ingredients": [
+      "Wheat flour, paneer, spices",
+      "கோதுமை, பனீர், மசாலா",
+      "गेहूँ, पनीर, मसाले"
+    ],
+    "region": "North India",
+    "allergen": "Contains wheat and milk.",
+    "pair": "dahi"
+  },
+  "bujji": {
+    "group": "Sides",
+    "price": 50,
+    "name": [
+      "Rajasthani Bujji",
+      "ராஜஸ்தானி புஜ்ஜி",
+      "राजस्थानी बुज्जी"
+    ],
+    "plain": [
+      "Tomato and onion side",
+      "தக்காளி வெங்காயத் துணை உணவு",
+      "टमाटर प्याज़ का सलाद"
+    ],
+    "description": [
+      "Juicy chopped tomatoes, crisp red onion and cumin bring a fresh crunch to each bite.",
+      "தக்காளி, மொறுமொறுப்பான வெங்காயம், சீரகம் சேர்ந்த புத்துணர்ச்சியான துணை உணவு.",
+      "रसीले टमाटर, कुरकुरा लाल प्याज़ और जीरा मिलकर इसे ताज़ा स्वाद देते हैं।"
+    ],
+    "ingredients": [
+      "Tomato, onion, cumin",
+      "தக்காளி, வெங்காயம், சீரகம்",
+      "टमाटर, प्याज़, जीरा"
+    ],
+    "region": "Rajasthan",
+    "allergen": "",
+    "pair": "chapati"
   }
 };
 // Public business information. Use international format for phone and WhatsApp.
@@ -390,11 +552,62 @@ const products = {
 const shop = {
   name: 'Sharmaji Foods', samplePrices: false, maxGuests: 50, minChapatis: 15, extraSabjiPrice: 100,
   prices: Object.fromEntries(Object.entries(products).map(([id,product])=>[id,product.price])),
-  deliveryCharge: 40, deliveryAreas: [], phone: '+919626750414', whatsapp: '+919626750414', email: '',
-  pickupAddress: '', leadHours: 0, reviews: []
+  mapStyle:'https://tiles.openfreemap.org/styles/liberty', addressSearch:'https://nominatim.openstreetmap.org/search', reverseGeocoder: 'https://nominatim.openstreetmap.org/reverse', deliveryCharge: 40, deliveryAreas: [], phone: '+919626750414', whatsapp: '+919626750414', email: '',
+  pickupAddress: '', leadHours: 12, reviews: []
 };
 
-const rows = `Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
+const rows = `Choose one paratha variety (minimum 5 pieces)|ஒரே வகை பராத்தாவைத் தேர்வு செய்யுங்கள் (குறைந்தது 5)|एक प्रकार का पराठा चुनें (कम से कम 5)
+Tomato chutney|தக்காளி சட்னி|टमाटर की चटनी
+Food category|உணவு வகை|भोजन श्रेणी
+Minimum|குறைந்தபட்சம்|न्यूनतम
+pieces|துண்டுகள்|पीस
+selected|தேர்வு செய்யப்பட்டது|चुने गए
+Add|சேர்க்கவும்|और जोड़ें
+more to continue|மேலும் சேர்த்துத் தொடரவும்|और जोड़कर आगे बढ़ें
+Minimum met|குறைந்தபட்ச அளவு நிறைவு|न्यूनतम मात्रा पूरी
+Unavailable until priced|விலை நிர்ணயித்த பின் கிடைக்கும்|कीमत तय होने पर उपलब्ध
+Refresh location|இடத்தைப் புதுப்பிக்கவும்|लोकेशन फिर से लें
+Search address|முகவரியைத் தேடுங்கள்|पता खोजें
+No results. Try a nearby street or enter the address manually.|முடிவுகள் இல்லை. அருகிலுள்ள தெருவைத் தேடவும் அல்லது முகவரியை உள்ளிடவும்.|कोई परिणाम नहीं। पास की सड़क खोजें या पता खुद भरें।
+Search unavailable. Enter your address manually.|தேடல் கிடைக்கவில்லை. முகவரியை உள்ளிடவும்.|खोज उपलब्ध नहीं है। पता खुद भरें।
+Choose one category to rebuild your previous mixed order.|முந்தைய கலப்பு ஆர்டரை மீண்டும் அமைக்க ஒரு வகையைத் தேர்வுசெய்யவும்.|पिछला मिश्रित ऑर्डर दोबारा बनाने के लिए एक श्रेणी चुनें।
+Rajasthani Bujji|ராஜஸ்தானி பஜ்ஜி|राजस्थानी बुज्जी
+Please share the price and availability of Rajasthani Bujji.|ராஜஸ்தானி பஜ்ஜியின் விலையையும் கிடைக்குமா என்பதையும் தெரிவிக்கவும்.|राजस्थानी बुज्जी की कीमत और उपलब्धता बताइए।
+Ask the kitchen for the price|விலையை சமையலறையிடம் கேளுங்கள்|रसोई से कीमत पूछें
+Paid Sabjis|கட்டண சப்ஜிகள்|अलग मूल्य वाली सब्ज़ियाँ
+Contains wheat and milk.|கோதுமை மற்றும் பால் உள்ளது.|गेहूँ और दूध शामिल हैं।
+Get address from map|வரைபடத்திலிருந்து முகவரியைப் பெறவும்|नक्शे से पता लें
+Finding address…|முகவரியைத் தேடுகிறோம்…|पता खोज रहे हैं…
+Review the address below.|கீழே உள்ள முகவரியைச் சரிபார்க்கவும்.|नीचे पता जाँचें।
+Address unavailable. Enter it below or share the pin.|முகவரி கிடைக்கவில்லை. கீழே உள்ளிடவும் அல்லது இடக் குறியைப் பகிரவும்.|पता उपलब्ध नहीं है। नीचे भरें या पिन साझा करें।
+Open in Google Maps|Google வரைபடத்தில் திறக்கவும்|Google Maps में खोलें
+Parathas|பராத்தாக்கள்|पराठे
+per piece|ஒன்றுக்கு|प्रति पीस
+South India|தென்னிந்தியா|दक्षिण भारत
+Freshly prepared, just for you! Please place your order at least one day in advance. Same-day orders are not available, as we require sufficient time to prepare your food with care.|உங்களுக்காகப் புதிதாகச் சமைக்கிறோம்! குறைந்தது ஒரு நாள் முன்னதாக ஆர்டர் செய்யுங்கள். உணவை அக்கறையுடன் தயாரிக்க நேரம் தேவை என்பதால் அதே நாளில் ஆர்டர் செய்ய முடியாது.|आपके लिए ताज़ा भोजन बनाते हैं! कृपया कम से कम एक दिन पहले ऑर्डर करें। भोजन को ध्यान से तैयार करने के लिए समय चाहिए, इसलिए उसी दिन के ऑर्डर उपलब्ध नहीं हैं।
+Choose tomorrow or later and an evening slot at least 12 hours ahead.|நாளை அல்லது அதற்குப் பிந்தைய தேதியில் குறைந்தது 12 மணி நேரத்திற்குப் பிறகான மாலை நேரத்தைத் தேர்வு செய்யுங்கள்.|कल या उसके बाद की तारीख और कम से कम 12 घंटे बाद का शाम का समय चुनें।
+Delivery location|டெலிவரி இடம்|डिलीवरी का स्थान
+Use My Current Location|எனது தற்போதைய இடத்தைப் பயன்படுத்து|मेरी वर्तमान लोकेशन लें
+Enter Address Manually|முகவரியை உள்ளிடுங்கள்|पता खुद भरें
+Delivery pin|டெலிவரி வரைபடக் குறி|डिलीवरी का मैप पिन
+Confirm delivery pin|வரைபடக் குறியை உறுதிசெய்|डिलीवरी पिन की पुष्टि करें
+Confirm your delivery pin.|டெலிவரி இடத்தை உறுதிசெய்யுங்கள்.|अपने डिलीवरी पिन की पुष्टि करें।
+Delivery pin confirmed.|டெலிவரி இடம் உறுதிசெய்யப்பட்டது.|डिलीवरी पिन की पुष्टि हो गई।
+Move the marker or tap the map, then confirm your pin.|குறியை நகர்த்தவும் அல்லது வரைபடத்தைத் தட்டவும். பின்னர் இடத்தை உறுதிசெய்யுங்கள்.|पिन खिसकाएँ या नक्शे पर टैप करें, फिर पिन की पुष्टि करें।
+House / flat number|வீடு / அடுக்குமாடி எண்|मकान / फ्लैट नंबर
+Street|தெரு|सड़क
+Area|பகுதி|इलाका
+Landmark (optional)|அடையாள இடம் (விருப்பம்)|पास का पहचान स्थल (वैकल्पिक)
+City|நகரம்|शहर
+PIN code|அஞ்சல் குறியீடு|पिन कोड
+Map unavailable. Enter your address manually.|வரைபடம் கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|नक्शा उपलब्ध नहीं है। पता खुद भरें।
+Map tiles unavailable. Verify the coordinates or enter your address manually.|வரைபட விவரம் கிடைக்கவில்லை. ஆயங்களைச் சரிபார்க்கவும் அல்லது முகவரியை உள்ளிடவும்.|नक्शा लोड नहीं हुआ। निर्देशांक जाँचें या पता खुद भरें।
+GPS is unavailable. Enter your address manually.|GPS கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|GPS उपलब्ध नहीं है। पता खुद भरें।
+Locating you…|உங்கள் இடத்தைத் தேடுகிறோம்…|आपकी लोकेशन मिल रही है…
+Approximate location. Adjust the pin before confirming.|இது தோராயமான இடம். உறுதிசெய்யும் முன் குறியைச் சரிசெய்யுங்கள்.|यह अनुमानित लोकेशन है। पुष्टि से पहले पिन ठीक करें।
+Location permission denied. Enter your address manually.|இடத்தைப் பெற அனுமதி கிடைக்கவில்லை. முகவரியை உள்ளிடுங்கள்.|लोकेशन की अनुमति नहीं मिली। पता खुद भरें।
+Complete your delivery address.|டெலிவரி முகவரியை முழுவதுமாக உள்ளிடுங்கள்.|डिलीवरी का पूरा पता भरें।
+Main ingredients|முக்கிய சேர்மானங்கள்|मुख्य सामग्री
 Premium Sabjis|சிறப்பு சப்ஜிகள்|प्रीमियम सब्ज़ियाँ
 Understanding Our Menu|உணவுப் பட்டியலைப் புரிந்துகொள்வோம்|हमारे व्यंजन समझें
 What is Chapati?|சப்பாத்தி என்றால் என்ன?|चपाती क्या है?
@@ -573,55 +786,81 @@ const translate = (lang,key) => dictionary[key]?.[lang] || key;
 const dishes=Object.entries(products).map(([id,p])=>[id,p.name[0],p.description[0],p.group]);
 const premiumIds=dishes.filter(d=>d[3]==='Premium Sabjis').map(d=>d[0]);
 const occasions=['Birthday party','Annual day','Family gathering','Office meeting','Religious function','Other event'];
-const freshPlan=()=>({guests:1,extraSabjis:[],items:{...Object.fromEntries(dishes.map(([id])=>[id,0])),chapati:shop.minChapatis,aloo:shop.minChapatis}});
+const freshPlan=(category='chapati')=>({category,guests:1,extraSabjis:[],items:{...Object.fromEntries(dishes.map(([id])=>[id,0])),...(category==='parathas'?{'saadha-paratha':5}:{[category]:shop.minChapatis,aloo:shop.minChapatis})}});
 const amount=plan=>dishes.reduce((sum,[id])=>sum+(plan.items[id]||0)*shop.prices[id],0)+(plan.extraSabjis||[]).length*shop.extraSabjiPrice;
 const rupees=n=>'₹'+new Intl.NumberFormat('en-IN').format(n);
 const sabjiIds=dishes.filter(d=>d[3]==='Sabjis').map(d=>d[0]);
-const quantityIds=['chapati',...premiumIds,'dahi','raita'];
+const quantityIds=dishes.filter(d=>d[3]!=='Sabjis').map(d=>d[0]);
+const breadCount=items=>items.chapati+(items['ghee-chapati']||0);
 function chooseSabji(items,id){
- for(const key of sabjiIds)items[key]=key===id?items.chapati:0;
+ for(const key of sabjiIds)items[key]=key===id?breadCount(items):0;
 }
+const categories={'chapati':'Normal Chapati','ghee-chapati':'Ghee Chapati',parathas:'Parathas'};
+const parathaIds=dishes.filter(d=>d[3]==='Parathas').map(d=>d[0]);
+const parathaCount=p=>parathaIds.reduce((n,id)=>n+p.items[id],0);
+function selectVariety(p,id){
+ if(!parathaIds.includes(id))return;
+ const quantity=Math.max(5,parathaCount(p));
+ for(const key of parathaIds)p.items[key]=key===id?quantity:0;
+}
+const chutneyIncluded=p=>p.category==='parathas'&&parathaCount(p)>=5&&parathaIds.filter(id=>p.items[id]>0).length===1;
+const available=id=>Number.isFinite(shop.prices[id])&&shop.prices[id]>=0;
 function validPlan(p){
- if(!p||!Number.isInteger(p.guests)||p.guests<1||p.guests>shop.maxGuests||!p.items)return false;
+ if(!p?.items||!Object.hasOwn(categories,p.category)||!Number.isInteger(p.guests)||p.guests<1||p.guests>shop.maxGuests)return false;
  const items=p.items;
- const extras=p.extraSabjis===undefined?[]:p.extraSabjis;
+ if(!Object.keys(items).every(id=>Object.hasOwn(products,id)))return false;
+ if(!dishes.every(([id])=>Number.isInteger(items[id])&&items[id]>=0&&items[id]<=500&&(!items[id]||available(id))))return false;
+ const extras=p.extraSabjis??[];
  if(!Array.isArray(extras)||new Set(extras).size!==extras.length||!extras.every(id=>sabjiIds.includes(id)&&items[id]===0))return false;
- return Object.keys(items).every(id=>Object.hasOwn(products,id))&&dishes.every(([id])=>Number.isInteger(items[id])&&items[id]>=0&&items[id]<=500)
-  &&items.chapati>=shop.minChapatis&&sabjiIds.filter(id=>items[id]>0).length===1
-  &&sabjiIds.some(id=>items[id]===items.chapati);
+ if(p.category==='parathas')return breadCount(items)===0&&chutneyIncluded(p)&&sabjiIds.every(id=>!items[id]);
+ return parathaCount(p)===0&&items[p.category]>=shop.minChapatis&&breadCount(items)===items[p.category]
+  &&sabjiIds.filter(id=>items[id]>0).length===1&&sabjiIds.some(id=>items[id]===items[p.category]);
 }
 function restoreCart(p){
  if(validPlan(p))return p;
- if(!p?.items||!['chapati','aloo','lauki','gobi','dahi'].every(id=>Object.hasOwn(p.items,id)))return null;
- const items={...Object.fromEntries(dishes.map(([id])=>[id,0])),...p.items};
- if(p.extraSabjis!==undefined&&!Array.isArray(p.extraSabjis))return null;
- let extras=(p.extraSabjis||[]).filter(id=>id!=='ker');
- if(items.ker>0){
-  const replacement=extras.find(id=>sabjiIds.includes(id))||'aloo';
-  chooseSabji(items,replacement);
-  extras=extras.filter(id=>id!==replacement);
+ if(!p?.items)return null;
+ const items=Object.fromEntries(dishes.map(([id])=>[id,available(id)?p.items[id]??0:0]));
+ let extras=Array.isArray(p.extraSabjis)?p.extraSabjis.filter(id=>sabjiIds.includes(id)):[];
+ if(!Object.hasOwn(p.items,'ghee-chapati')){
+  for(const [id,product] of Object.entries(products))if(product.group==='Paid Sabjis')items[id]=p.extraSabjis?.includes(id)?1:0;
  }
- delete items.ker;
- if(p.items.raita===undefined){
-  const selected=sabjiIds.find(id=>items[id]>0)||'aloo';
-  chooseSabji(items,selected);
+ if(breadCount(items)>0&&!sabjiIds.some(id=>items[id]>0)){
+  const included=extras.shift()||'aloo';chooseSabji(items,included);
  }
- const cart={...p,items,extraSabjis:extras};
+ const category=p.category||(items['ghee-chapati']?'ghee-chapati':parathaCount({items})&&!items.chapati?'parathas':'chapati');
+ const cart={category,guests:p.guests,items,extraSabjis:extras};
  return validPlan(cart)?cart:null;
 }
 const whatsappOrderUrl=(o,t)=>'https://wa.me/'+shop.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(summary(o,t));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const indianDate=(time=Date.now())=>new Date(time+19800000).toISOString().slice(0,10);
+const eveningSlots=Array.from({length:11},(_,i)=>String(18+Math.floor(i/2))+':'+(i%2?'30':'00'));
+const tomorrowIST=(now=Date.now())=>indianDate(now+86400000);
+function validPin(pin){
+ return pin && Number.isFinite(pin.lat)&&Math.abs(pin.lat)<=90&&Number.isFinite(pin.lng)&&Math.abs(pin.lng)<=180;
+}
+const addressKeys=['house','street','locality','landmark','city','postal'];
+const requiredAddressKeys=addressKeys.filter(key=>key!=='landmark');
+function validDelivery(data){
+ if(!data||!['manual','gps'].includes(data.locationMode))return false;
+ if(!addressKeys.every(k=>typeof data[k]==='string'&&data[k].length<=100))return false;
+ if(data.postal&&!/^[1-9][0-9]{5}$/.test(data.postal))return false;
+ return data.locationMode==='gps'?validPin(data.pin):requiredAddressKeys.every(k=>data[k].trim());
+}
+const formatAddress=data=>addressKeys.map(k=>data[k]?.trim()).filter(Boolean).join(', ');
+const mapsLink=pin=>'https://www.google.com/maps/search/?api=1&query='+pin.lat+','+pin.lng;
 function futureEvent(date,time,now=Date.now()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return false;
  const stamp=Date.parse(date+'T'+time+':00+05:30');
- return Number.isFinite(stamp)&&indianDate(stamp)===date&&stamp>now+shop.leadHours*3600000;
+ return date>=tomorrowIST(now)&&eveningSlots.includes(time)&&Number.isFinite(stamp)&&indianDate(stamp)===date&&stamp>=now+shop.leadHours*3600000;
 }
 const orderTotal=o=>amount(o.plan)+(o.method==='Delivery'?shop.deliveryCharge:0);
 function summary(o,t=k=>k){
- const fields=[[t('Reference'),o.id],[t('Your name'),o.name],[t('Mobile number'),o.phone],[t('Guests'),o.plan.guests],[t('Occasion'),t(o.occasion)],[t('Event date'),o.date],[t('Required time (IST)'),o.time],[t('Receive your order'),t(o.method)]];
- if(o.method==='Delivery')fields.push([t('Delivery address'),[o.address,o.area].filter(Boolean).join(', ')]);
- const lines=dishes.filter(([id])=>o.plan.items[id]>0).map(([id,name])=>(o.prices||shop.prices)[id]===0?t(name)+' — '+t('Complimentary'):t(name)+' × '+o.plan.items[id]+' — '+rupees(o.plan.items[id]*(o.prices||shop.prices)[id]));
+ const fields=[[t('Reference'),o.id],[t('Food category'),t(categories[o.plan.category])],[t('Your name'),o.name],[t('Mobile number'),o.phone],[t('Guests'),o.plan.guests],[t('Occasion'),t(o.occasion)],[t('Event date'),o.date],[t('Required time (IST)'),o.time],[t('Receive your order'),t(o.method)]];
+ if(o.method==='Delivery'&&(o.address||o.area))fields.push([t('Delivery address'),[o.address,o.area].filter(Boolean).join(', ')]);
+ if(o.method==='Delivery'&&validPin(o.pin))fields.push([t('Delivery pin'),mapsLink(o.pin)]);
+ const lines=dishes.filter(([id])=>o.plan.items[id]>0).map(([id,name])=>(o.prices||shop.prices)[id]===0?t(name)+' — '+t('Complimentary'):t(name)+' × '+o.plan.items[id]+' — '+rupees(o.plan.items[id]*(o.prices||shop.prices)[id])+' ('+rupees((o.prices||shop.prices)[id])+' × '+o.plan.items[id]+')');
+ if(chutneyIncluded(o.plan))lines.push(t('Tomato chutney')+' × 1 — ₹0 · '+t('Complimentary'));
  for(const id of o.plan.extraSabjis||[]){
   const name=dishes.find(d=>d[0]===id)[1];
   lines.push(t('Extra sabji')+' · '+t(name)+' — '+rupees(o.extraSabjiPrice??shop.extraSabjiPrice));
@@ -653,8 +892,9 @@ const guideEntries=[
 ];
 const guide=t=>`<section class="panel food-guide"><h2>${t('Understanding Our Menu')}</h2><dl>${guideEntries.map(([q,a])=>`<div><dt>${t(q)}</dt><dd>${t(a)}</dd></div>`).join('')}</dl></section>`;
 function priceLabel(id,t){
+ if(!available(id))return t('Unavailable until priced');
  if(sabjiIds.includes(id))return t('Complimentary')+' · '+t('Extra sabji')+' '+rupees(shop.extraSabjiPrice);
- return rupees(shop.prices[id])+' / '+t(id==='chapati'?'per chapati':'per portion');
+ return rupees(shop.prices[id])+' / '+t(products[id].group==='Chapatis'?'per chapati':products[id].group==='Parathas'?'per piece':'per portion');
 }
 function moreInfo(id,t){
  const p=products[id];
@@ -666,10 +906,10 @@ function foodImage(id,t){
  return `<img src="/images/${id}.webp" alt="${t(p.plain[0])}" loading="lazy" decoding="async">`;
 }
 function card([id,title,desc,group],t){
- return `<article class="dish" data-group="${group}"><div class="dish-image">${foodImage(id,t)}</div><div class="dish-info"><div><small class="veg">● ${t('Vegetarian')}</small><h3>${t(title)}</h3><b>${t(products[id].plain[0])}</b><p>${t(desc)}</p><small>${priceLabel(id,t)}</small>${moreInfo(id,t)}<a class="under" href="/bulk-orders?dish=${id}">${t('Select dish')} +</a></div></div></article>`;
+ return `<article class="dish" data-group="${group}"><div class="dish-image">${foodImage(id,t)}</div><div class="dish-info"><div><small class="veg">● ${t('Vegetarian')}</small><h3>${t(title)}</h3><b>${t(products[id].plain[0])}</b><p>${t(desc)}</p><small>${priceLabel(id,t)}</small>${moreInfo(id,t)}${available(id)?`<a class="under" ${id==='bujji'?'data-side-add':''} href="/bulk-orders?dish=${id}">${t(id==='bujji'?'Add to cart':'Select dish')} +</a>`:`<button class="chip" disabled>${t('Add to cart')}</button>`}</div></div></article>`;
 }
 function collection(t){
- return ['Chapatis','Sabjis','Premium Sabjis','Sides'].map(group=>`<section class="menu-group" data-group="${group}"><h2>${t(group)}</h2><div class="cards menu-cards">${dishes.filter(d=>d[3]===group).map(d=>card(d,t)).join('')}</div></section>`).join('');
+ return ['Chapatis','Parathas','Sabjis','Paid Sabjis','Premium Sabjis','Sides'].map(group=>`<section class="menu-group" data-group="${group}"><h2>${t(group)}</h2><div class="cards menu-cards">${dishes.filter(d=>d[3]===group).map(d=>card(d,t)).join('')}</div></section>`).join('');
 }
 const story='When our family from Rajasthan made Tamil Nadu home, our chapatis came with us. At our chai shop, customers began ordering them with sabji for their own gatherings. Those orders grew into Sharmaji Foods.';
 function home(t){
@@ -680,9 +920,9 @@ function home(t){
 function about(t,lang){
  return `<div class="wrap page"><p class="eyebrow">${t('Our family story')}</p><div class="split"><div><h1>${t('It started at our chai shop.')}</h1><p class="lead">${t(story)}</p>${btn('/menu',t('Explore Menu'))}</div><img class="story-photo" src="/images/hero.webp" alt="${t('Fresh Chapatis')}"></div><div class="info-grid"><section class="panel"><h2>${t('Food & hygiene')}</h2><p>${t('Our chapatis contain wheat and our dahi contains milk. Tell us about allergies when you book so the family can discuss ingredients, shared equipment and packing before confirming.')}</p></section><section class="panel"><h2>${t('Customer reviews')}</h2>${shop.reviews.length?shop.reviews.map(r=>`<blockquote>${esc(r[lang]||r.en)}<footer>${esc(r.name)}</footer></blockquote>`).join(''):`<p>${t('Customer reviews will appear here as families share their experiences.')}</p>`}</section></div></div>`;
 }
-function menu(t){return `<div class="wrap page"><p class="eyebrow">${t('Our kitchen')}</p><h1>${t('Our Food Menu')}</h1><p class="lead">${t('One regular sabji is included with your chapati order.')} ${t('Minimum chapati order')} · ${shop.minChapatis}. ${t('Extra sabji')} · ${rupees(shop.extraSabjiPrice)}.</p><div class="filters">${['All dishes','Chapatis','Sabjis','Premium Sabjis','Sides'].map((s,i)=>`<button class="chip" aria-pressed="${!i}" data-filter="${s}">${t(s)}</button>`).join('')}</div><p class="note">${t('Illustrative photos')}</p>${collection(t)}${guide(t)}${note(t)}</div>`}
+function menu(t){return `<div class="wrap page"><p class="eyebrow">${t('Our kitchen')}</p><h1>${t('Our Food Menu')}</h1><p class="lead">${t('One regular sabji is included with your chapati order.')} ${t('Minimum chapati order')} · ${shop.minChapatis}. ${t('Extra sabji')} · ${rupees(shop.extraSabjiPrice)}.</p><div class="filters">${['All dishes','Chapatis','Parathas','Sabjis','Paid Sabjis','Premium Sabjis','Sides'].map((s,i)=>`<button class="chip" aria-pressed="${!i}" data-filter="${s}">${t(s)}</button>`).join('')}</div><p class="note">${t('Illustrative photos')}</p>${collection(t)}${guide(t)}${note(t)}</div>`}
 function estimate(plan,t,fee=null){
- return `<div class="line-items"><div><span>${t('Guests')}</span><b>${plan.guests}</b></div>${dishes.filter(([id])=>plan.items[id]).map(([id,n])=>`<div><span>${premiumIds.includes(id)?t('Premium Sabjis')+' · '+t(n):t(n)}${sabjiIds.includes(id)?'':' · '+rupees(shop.prices[id])+' × '+plan.items[id]}</span><b>${sabjiIds.includes(id)?t('Complimentary'):rupees(plan.items[id]*shop.prices[id])}</b></div>`).join('')}${(plan.extraSabjis||[]).map(id=>`<div><span>${t('Extra sabji')} · ${t(dishes.find(d=>d[0]===id)[1])}</span><b>${rupees(shop.extraSabjiPrice)}</b></div>`).join('')}</div>${fee===null?'':`<div class="row"><span>${t('Food subtotal')}</span><b>${rupees(amount(plan))}</b></div><div class="row"><span>${t('Delivery')}</span><b>${rupees(fee)}</b></div>`}<div class="row total"><span>${t(fee===null?'Food subtotal':'Total')}</span><strong>${rupees(amount(plan)+(fee||0))}</strong></div>`;
+ return `<div class="line-items"><div><span>${t('Food category')}</span><b>${t(categories[plan.category])}</b></div>${chutneyIncluded(plan)?`<div><span>${t('Tomato chutney')} × 1</span><b>₹0 · ${t('Complimentary')}</b></div>`:''}<div><span>${t('Guests')}</span><b>${plan.guests}</b></div>${dishes.filter(([id])=>plan.items[id]).map(([id,n])=>`<div><span>${premiumIds.includes(id)?t('Premium Sabjis')+' · '+t(n):t(n)}${sabjiIds.includes(id)?'':' · '+rupees(shop.prices[id])+' × '+plan.items[id]}</span><b>${sabjiIds.includes(id)?t('Complimentary'):rupees(plan.items[id]*shop.prices[id])}</b></div>`).join('')}${(plan.extraSabjis||[]).map(id=>`<div><span>${t('Extra sabji')} · ${t(dishes.find(d=>d[0]===id)[1])}</span><b>${rupees(shop.extraSabjiPrice)}</b></div>`).join('')}</div>${fee===null?'':`<div class="row"><span>${t('Food subtotal')}</span><b>${rupees(amount(plan))}</b></div><div class="row"><span>${t('Delivery')}</span><b>${rupees(fee)}</b></div>`}<div class="row total"><span>${t(fee===null?'Food subtotal':'Total')}</span><strong>${rupees(amount(plan)+(fee||0))}</strong></div>`;
 }
 function counter(key,value,label,max,min=0){return `<div class="counter"><button type="button" data-step="-1" ${value<=min?'disabled':''} aria-label="− ${label}">−</button><input type="number" inputmode="numeric" aria-label="${label}" name="${key}" min="${min}" max="${max}" required value="${value}"><button type="button" data-step="1" aria-label="+ ${label}">+</button></div>`}
 function extraOptions(plan,t){
@@ -693,14 +933,19 @@ function extraOptions(plan,t){
   return `<label class="sabji-option" ${included?'hidden':''}><input name="extraSabji" type="checkbox" value="${id}" ${included?'disabled':''} ${selected?'checked':''}><span>${name} · ${rupees(shop.extraSabjiPrice)}</span></label>`;
  }).join('');
 }
+function progressText(p,t){
+ const n=parathaCount(p);
+ return n+' / 5 '+t('Parathas')+' '+t('selected')+' · '+(n<5?t('Add')+' '+(5-n)+' '+t('more to continue'):t('Minimum met'));
+}
 function bulk(t,s){
  const p=s.plan||freshPlan();
+ const variety=parathaIds.find(id=>p.items[id]>0)||'saadha-paratha';
  const quantityRow=(id,label,unit,min=0)=>`<div class="choice">${foodImage(id,t)}<div><b>${t(label)}</b><small>${rupees(shop.prices[id])} / ${t(unit)}</small></div>${counter(id,p.items[id],t(label),500,min)}</div>${moreInfo(id,t)}`;
  const options=sabjiIds.map(id=>{
   const name=t(dishes.find(d=>d[0]===id)[1]);
   return `<label class="sabji-option"><input required type="radio" name="sabji" value="${id}" ${p.items[id]>0?'checked':''}>${foodImage(id,t)}<span>${name}</span></label>${moreInfo(id,t)}`;
  }).join('');
- return `<div class="wrap page"><p class="eyebrow">${t('Orders for 1–50 guests')}</p><h1>${t('Plan your gathering')}</h1><p class="lead">${t('One regular sabji is included with your chapati order.')} ${t('Illustrative photos')}.</p><form id="planner" class="columns"><section class="panel"><h2>${t('Build your menu')}</h2><div class="choice guest">${icon('people')}<b>${t('Guests')}</b>${counter('guests',p.guests,t('Guests'),shop.maxGuests,1)}</div><div class="choices"><p class="note">${t('Minimum chapati order')} · ${shop.minChapatis}</p>${quantityRow('chapati','Chapati quantity','per chapati',shop.minChapatis)}<fieldset class="sabji-set"><legend>${t('Choose one complimentary sabji')}</legend>${options}</fieldset><fieldset class="sabji-set"><legend>${t('Additional sabjis (optional)')}</legend>${extraOptions(p,t)}</fieldset><h3 class="group-title">${t('Premium Sabjis')}</h3>${premiumIds.map(id=>quantityRow(id,products[id].name[0],'per portion')).join('')}<h3 class="group-title">${t('Sides')}</h3>${quantityRow('dahi','Dahi','per portion')}${quantityRow('raita','Rajasthani Raita','per portion')}</div></section><aside class="panel summary"><h2>${t('Review your order')}</h2><div id="estimate" aria-live="polite">${estimate(p,t)}</div><p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<div class="order-action"><button class="btn primary wide" type="submit"><span class="mobile-order-total" id="planner-total">${rupees(amount(p))} · </span>${t(s.cart?'Update cart':'Add to cart')}</button></div><p id="error" role="alert"></p></aside></form></div>`;
+ return `<div class="wrap page"><p class="eyebrow">${t('Orders for 1–50 guests')}</p><h1>${t('Plan your gathering')}</h1><p class="lead">${t('Illustrative photos')}.</p><form id="planner" class="columns"><section class="panel"><h2>${t('Build your menu')}</h2><div class="choice guest">${icon('people')}<b>${t('Guests')}</b>${counter('guests',p.guests,t('Guests'),shop.maxGuests,1)}</div><fieldset class="category-set"><legend>${t('Food category')}</legend><div class="category-grid">${Object.entries(categories).map(([id,name])=>`<label class="category-card"><input type="radio" name="category" value="${id}" ${p.category===id?'checked':''}>${foodImage(id==='parathas'?'aloo-paratha':id,t)}<b>${t(name)}</b><small>${t('Minimum')} ${id==='parathas'?5:15} ${t('pieces')}</small><small>${id==='parathas'?t('Complimentary')+' · '+t('Tomato chutney'):t('Choose one complimentary sabji')}</small></label>`).join('')}</div></fieldset><div class="choices">${p.category==='parathas'?`<label>${t('Choose one paratha variety (minimum 5 pieces)')}<select name="variety">${parathaIds.map(id=>`<option value="${id}" ${id===variety?'selected':''}>${t(products[id].name[0])} · ${rupees(shop.prices[id])}</option>`).join('')}</select></label>${quantityRow(variety,products[variety].name[0],'per piece',5)}<div class="progress-box" aria-live="polite"><progress id="portion-meter" max="5" value="${parathaCount(p)}"></progress><span id="portion-progress">${progressText(p,t)}</span></div><div class="choice"><img src="/images/chutney.webp" alt="${t('Tomato chutney')}"><b>${t('Tomato chutney')}</b><span>₹0 · ${t('Complimentary')}</span></div>`:`${quantityRow(p.category,products[p.category].name[0],'per chapati',shop.minChapatis)}<fieldset class="sabji-set"><legend>${t('Choose one complimentary sabji')}</legend>${options}</fieldset>`}<fieldset class="sabji-set"><legend>${t('Additional sabjis (optional)')}</legend>${extraOptions(p,t)}</fieldset><h3 class="group-title">${t('Paid Sabjis')}</h3>${dishes.filter(d=>d[3]==='Paid Sabjis').map(([id,name])=>quantityRow(id,name,'per portion')).join('')}<h3 class="group-title">${t('Premium Sabjis')}</h3>${premiumIds.map(id=>quantityRow(id,products[id].name[0],'per portion')).join('')}<h3 class="group-title">${t('Sides')}</h3>${quantityRow('dahi','Dahi','per portion')}${quantityRow('raita','Rajasthani Raita','per portion')}${available('bujji')?quantityRow('bujji','Rajasthani Bujji','per portion'):`<div class="choice">${foodImage('bujji',t)}<b>${t('Rajasthani Bujji')}</b><small>${t('Unavailable until priced')}</small></div>`}</div></section><aside class="panel summary"><h2>${t('Review your order')}</h2><div id="estimate" aria-live="polite">${estimate(p,t)}</div><p class="note">${t('Delivery fee is added at checkout.')}</p>${note(t)}<div class="order-action"><button class="btn primary wide" type="submit" ${validPlan(p)?'':'disabled'}><span class="mobile-order-total" id="planner-total">${rupees(amount(p))} · </span>${t(s.cart?'Update cart':'Add to cart')}</button></div><p id="error" role="alert"></p></aside></form></div>`;
 }
 function empty(t,title){return `<div class="wrap page narrow"><div class="panel centered">${icon('bag')}<h1>${t(title)}</h1>${btn('/bulk-orders',t('Plan an Order'))}</div></div>`}
 function cart(t,s){
@@ -714,13 +959,15 @@ function checkout(t,s){
  return `<div class="wrap page"><p class="eyebrow">${t('Your gathering')} · ${s.cart.guests} ${t('Guests')}</p><h1>${t('Checkout')}</h1><form id="checkout" class="columns"><div class="panel field-grid">
  ${field('name','Your name','text','autocomplete="name" maxlength="80"')}${field('phone','Mobile number','tel','autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+91"')}
  <label class="span">${t('Occasion')}<select name="occasion">${occasions.map(o=>`<option value="${o}" ${o===s.fields?.occasion?'selected':''}>${t(o)}</option>`).join('')}</select></label>
- ${field('date','Event date','date',`min="${indianDate()}"`)}${field('time','Required time (IST)','time','')}
+ <p class="span booking-note">${t('Freshly prepared, just for you! Please place your order at least one day in advance. Same-day orders are not available, as we require sufficient time to prepare your food with care.')}</p>
+ ${field('date','Event date','date',`min="${tomorrowIST()}"`)}<label>${t('Required time (IST)')}<select required name="time"><option value="">—</option>${eveningSlots.map(slot=>`<option value="${slot}" ${s.fields?.time===slot?'selected':''}>${Number(slot.slice(0,2))-12}${slot.slice(2)} PM</option>`).join('')}</select></label><p class="span note" id="schedule-error" role="status"></p>
  <fieldset class="span"><legend>${t('Receive your order')}</legend><div class="radios">${['Pickup','Delivery'].map(m=>`<label><input type="radio" name="method" value="${m}" ${(m==='Delivery')===delivery?'checked':''}>${t(m)}</label>`).join('')}</div></fieldset>
  <div class="span" id="fulfil"></div><label class="span">${t('Special instructions (optional)')}<textarea name="notes" maxlength="500" rows="3">${val('notes')}</textarea></label><div class="span"><p class="note">${t('WhatsApp will open with your order. Tap Send to message the kitchen.')}</p><div class="order-action"><button class="btn primary wide" type="submit"> ${t('Order on WhatsApp')} · <span id="place-total">${rupees(amount(s.cart)+(delivery?shop.deliveryCharge:0))}</span></button></div><p id="error" role="alert"></p></div></div><aside class="summary panel"><h2>${t('Order summary')}</h2><div id="estimate">${estimate(s.cart,t,delivery?shop.deliveryCharge:0)}</div>${note(t)}<p class="note">${t('The kitchen will confirm availability and the final amount with you.')}</p></aside></form></div>`;
 }
 function fulfil(t,delivery,fields={}){
  if(!delivery)return `<p class="note">${esc(shop.pickupAddress)||t('Pickup address will be confirmed with your booking.')}</p>`;
- return `${shop.deliveryAreas.length?`<label>${t('Service area')}<select required name="area"><option value="">—</option>${shop.deliveryAreas.map(a=>`<option ${a===fields.area?'selected':''}>${esc(a)}</option>`).join('')}</select></label>`:`<p class="note">${t('Delivery area will be checked before the booking is confirmed.')}</p>`}<label>${t('Delivery address')}<textarea required name="address" maxlength="300" rows="2">${esc(fields.address)}</textarea></label>`;
+ const field=(key,label,max,attrs='')=>`<label>${t(label)}<input name="${key}" maxlength="${max}" value="${esc(fields[key]??(key==='street'?fields.address:'')??'')}" ${attrs}></label>`;
+ return `<fieldset class="delivery-location"><legend>${t('Delivery location')}</legend><div class="actions"><button type="button" class="btn light" id="locate">${t('Use My Current Location')}</button><button type="button" class="btn light" id="manual">${t('Enter Address Manually')}</button></div><label>${t('Search address')}<input id="search-query" type="search" maxlength="180"></label><button type="button" id="find-address" class="chip">${t('Search address')}</button><div id="search-results"></div><p class="note" role="status" id="gps-status"></p><div id="pin-panel" hidden><span id="accuracy"></span><p id="map-status" role="status"></p><div id="delivery-map" aria-label="${t('Delivery pin')}"></div><p class="note">${t('Move the marker or tap the map, then confirm your pin.')}</p><button type="button" class="chip" id="map-address">${t('Get address from map')}</button><p role="status" class="note" id="address-status"></p><output id="coords"></output><a id="view-pin" class="under" target="_blank" rel="noopener noreferrer" hidden>${t('Open in Google Maps')}</a> <button type="button" class="chip" id="confirm-pin">${t('Confirm delivery pin')}</button></div><div class="address-fields">${field('house','House / flat number',60)}${field('street','Street',100,'autocomplete="address-line1"')}${field('locality','Area',80)}${field('landmark','Landmark (optional)',80)}${field('city','City',80,'autocomplete="address-level2"')}${field('postal','PIN code',6,'inputmode="numeric" pattern="[1-9][0-9]{5}" autocomplete="postal-code"')}</div>${shop.deliveryAreas.length?`<label>${t('Service area')}<select required name="area"><option value="">—</option>${shop.deliveryAreas.map(a=>`<option ${a===fields.area?'selected':''}>${esc(a)}</option>`).join('')}</select></label>`:''}</fieldset>`;
 }
 function contacts(t){const num=shop.phone.replace(/[^\d+]/g,''),wa=shop.whatsapp.replace(/\D/g,'');return [wa?btn('https://wa.me/'+wa,'WhatsApp','light'):'',num?btn('tel:'+num,esc(shop.phone),'light'):'',shop.email?btn('mailto:'+esc(shop.email),esc(shop.email),'light'):''].join('')}
 function contact(t){return `<div class="wrap page"><p class="eyebrow">${t('Tamil Nadu')}</p><h1>${t('Contact our kitchen')}</h1><div class="info-grid"><section class="panel"><h2>${t('Your gathering')}</h2><p>${t('Planning a gathering? Send your details with a booking request so our family can follow up.')}</p><div class="actions">${btn('/bulk-orders',t('Plan an Order'))}${contacts(t)}</div></section><section class="panel"><h2>${t('Service locations')}</h2><p>${shop.deliveryAreas.length?shop.deliveryAreas.map(esc).join(' · '):t('Tamil Nadu')}</p><p>${t('Delivery coverage and pickup details are confirmed for each booking.')}</p>${shop.pickupAddress?`<p>${esc(shop.pickupAddress)}</p>`:''}</section></div></div>`}
@@ -739,11 +986,23 @@ const storage=(store,key,fallback)=>{try{return JSON.parse(store.getItem(key))??
 let lang=storage(localStorage,'sf.language','en');
 if(!['en','ta','hi'].includes(lang))lang='en';
 const t=k=>translate(lang,k);
-let cart=restoreCart(storage(localStorage,'sf.cart',null));
+const previousCart=storage(localStorage,'sf.cart',null);
+let cart=restoreCart(previousCart);
+if(previousCart){
+ if(cart)localStorage.setItem('sf.cart',JSON.stringify(cart));
+ else{localStorage.removeItem('sf.cart');sessionStorage.setItem('sf.review','1')}
+}
 let plan=structuredClone(cart||freshPlan());
+const categoryDrafts={};
 const dish=new URLSearchParams(location.search).get('dish');
-if(sabjiIds.includes(dish)){chooseSabji(plan.items,dish);plan.extraSabjis=(plan.extraSabjis||[]).filter(id=>id!==dish)}
-if(['raita','dahi',...premiumIds].includes(dish)&&!plan.items[dish])plan.items[dish]=1;
+const targetCategory=parathaIds.includes(dish)?'parathas':['chapati','ghee-chapati'].includes(dish)?dish:null;
+if(targetCategory&&targetCategory!==plan.category)plan=freshPlan(targetCategory);
+if(parathaIds.includes(dish))selectVariety(plan,dish);
+if(sabjiIds.includes(dish)){
+ if(plan.category==='parathas')plan.extraSabjis=[...new Set([...plan.extraSabjis,dish])];
+ else{chooseSabji(plan.items,dish);plan.extraSabjis=plan.extraSabjis.filter(id=>id!==dish)}
+}
+if(quantityIds.includes(dish)&&available(dish)&&!plan.items[dish])plan.items[dish]=1;
 let fields=storage(sessionStorage,'sf.fields',{});
 const fileCheckout=location.protocol==='file:'||Boolean(document.body.dataset.page);
 const save=(store,k,v)=>store.setItem(k,JSON.stringify(v));
@@ -752,7 +1011,9 @@ function persistFields(form){
  const values=Object.fromEntries(new FormData(form));
  fields={...fields,...values}; save(sessionStorage,'sf.fields',fields);
 }
+let releaseMap=()=>{};
 function draw(){
+ releaseMap();releaseMap=()=>{};
  document.documentElement.lang=lang;
  document.title=path==='/'?'Sharmaji Foods · '+t('A Rajasthani kitchen in Tamil Nadu'):t(routes[path]||'Page not found')+' · Sharmaji Foods';
  q('#app').innerHTML=localLinks(render(path,lang,{cart,plan,fields}));
@@ -772,6 +1033,15 @@ function draw(){
  root.oninvalid=null;
  root.addEventListener('invalid',onInvalid,true);
  root.addEventListener('input',clearError);
+ if(sessionStorage.getItem('sf.review')&&['/cart','/bulk-orders','/checkout'].includes(path)){
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.textContent=t('Choose one category to rebuild your previous mixed order.');q('main h1').after(msg);
+ }
+ for(const link of root.querySelectorAll('[data-side-add]'))link.onclick=event=>{
+  if(!cart||!available('bujji'))return;
+  event.preventDefault();cart.items.bujji=Math.min(500,cart.items.bujji+1);
+  save(localStorage,'sf.cart',cart);sessionStorage.setItem('sf.cartUpdated','1');
+  location.assign(document.body.dataset.page?'cart.html':'/cart');
+ };
  if(q('#planner'))bindPlanner();
  if(q('#checkout'))bindCheckout();
  if(q('#remove'))q('#remove').onclick=()=>{cart=null;plan=freshPlan();localStorage.removeItem('sf.cart');sessionStorage.removeItem('sf.request');draw()};
@@ -782,14 +1052,30 @@ function onImageError(event){
  const label=document.createElement('span');
  label.className='photo-fallback';label.textContent=img.alt+' · '+t('Photo unavailable');img.replaceWith(label);
 }
-function onInvalid(event){event.target.setCustomValidity(t('Check this field.'))}
+function onInvalid(event){
+ const schedule=['date','time'].includes(event.target.name);
+ const msg=t(schedule?'Choose tomorrow or later and an evening slot at least 12 hours ahead.':'Check this field.');
+ event.target.setCustomValidity(msg);
+ if(schedule&&q('#schedule-error'))q('#schedule-error').textContent=msg;
+}
 function clearError(event){event.target.setCustomValidity?.('')}
 function bindPlanner(){
  const f=q('#planner');
  function update(e){
   const guests=Number(f.elements.guests.value);
-  plan={guests,items:Object.fromEntries(quantityIds.map(id=>[id,Number(f.elements[id].value)]))};
-  const included=f.elements.sabji.value;
+  if(e?.target.name==='category'&&e.target.value!==plan.category){
+   categoryDrafts[plan.category]=structuredClone(plan);
+   const next=categoryDrafts[e.target.value]||freshPlan(e.target.value);
+   next.guests=guests;
+   for(const id of quantityIds)if(!['chapati','ghee-chapati',...parathaIds].includes(id))next.items[id]=plan.items[id];
+   plan=next;draw();q('[name=category]:checked').focus();return;
+  }
+  if(e?.target.name==='variety'){
+   selectVariety(plan,e.target.value);draw();q('[name=variety]').focus();return;
+  }
+  plan.guests=guests;
+  for(const id of quantityIds)plan.items[id]=Number(f.elements[id]?.value||0);
+  const included=f.elements.sabji?.value;
   chooseSabji(plan.items,included);
   plan.extraSabjis=[];
   for(const box of f.querySelectorAll('[name=extraSabji]')){
@@ -803,6 +1089,11 @@ function bindPlanner(){
    input.previousElementSibling.disabled=!(number>Number(input.min));
    input.nextElementSibling.disabled=number>=Number(input.max);
   }
+  if(q('#portion-progress')){
+   q('#portion-progress').textContent=progressText(plan,t);
+   q('#portion-meter').value=Math.min(5,parathaCount(plan));
+  }
+  f.querySelector('[type=submit]').disabled=!validPlan(plan);
   q('#planner-total').textContent=rupees(amount(plan))+' · ';
   q('#estimate').innerHTML=estimate(plan,t);q('#error').textContent='';
  }
@@ -814,25 +1105,173 @@ function bindPlanner(){
   update();
  });
  f.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const input=b.parentElement.querySelector('input');input.value=Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)+Number(b.dataset.step)));update({target:input})});
- f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}save(localStorage,'sf.cart',plan);sessionStorage.setItem('sf.cartUpdated','1');location.assign('cart.html')};
+ f.onsubmit=e=>{e.preventDefault();update();if(!validPlan(plan)){q('#error').textContent=t('Minimum chapati order')+' · '+shop.minChapatis;return}sessionStorage.removeItem('sf.review');save(localStorage,'sf.cart',plan);sessionStorage.setItem('sf.cartUpdated','1');location.assign('cart.html')};
 }
+function bindLocation(form){
+ const panel=q('#pin-panel'), status=q('#gps-status');
+ const buttons={gps:q('#locate'),manual:q('#manual')};
+ const mode=()=>fields.locationMode==='gps'?'gps':'manual';
+ let map=null,marker=null,candidate=null,request=0;
+ const active=()=>panel.isConnected&&form.elements.method.value==='Delivery';
+ function sync(){
+  const gps=mode()==='gps';
+  buttons.gps.setAttribute('aria-pressed',String(gps));
+  buttons.manual.setAttribute('aria-pressed',String(!gps));
+  for(const key of requiredAddressKeys)form.elements[key].required=!gps;
+ }
+ function pinLink(pin){
+  const link=q('#view-pin');link.hidden=!validPin(pin);
+  if(link.hidden)link.removeAttribute('href');else link.href=mapsLink(pin);
+ }
+ function savePin(pin){
+  pinLink(pin);
+  fields.pin=pin;
+  save(sessionStorage,'sf.fields',fields);
+ }
+ function selectPin(point){
+  q('#address-status').textContent='';
+  candidate={lat:Number(point.lat.toFixed(6)),lng:Number(point.lng.toFixed(6))};
+  savePin(null);
+  marker?.setLngLat(candidate);
+  q('#coords').textContent=candidate.lat+', '+candidate.lng;
+  q('#confirm-pin').disabled=false;
+ }
+ function showMap(pin){
+  panel.hidden=false;
+  try{
+   if(!map){
+    map=new maplibregl.Map({container:q('#delivery-map'),style:shop.mapStyle,center:pin,zoom:16,attributionControl:false});
+    map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+    map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}));
+    map.on('error',()=>{if(active()&&!panel.hidden)q('#map-status').textContent=t('Map tiles unavailable. Verify the coordinates or enter your address manually.')});
+    marker=new maplibregl.Marker({draggable:true,color:'#681d2b'}).setLngLat(pin).addTo(map);
+    marker.on('dragend',()=>selectPin(marker.getLngLat()));
+    map.on('click',e=>selectPin(e.lngLat));
+   }else{map.resize();map.jumpTo({center:pin,zoom:16});marker.setLngLat(pin)}
+  }catch{q('#map-status').textContent=t('Map unavailable. Enter your address manually.')}
+  candidate={lat:pin.lat,lng:pin.lng};
+  q('#coords').textContent=pin.lat.toFixed(6)+', '+pin.lng.toFixed(6);
+  q('#confirm-pin').disabled=false;
+  return true;
+ }
+ buttons.manual.onclick=()=>{
+  request++;fields.locationMode='manual';savePin(null);candidate=null;
+  panel.hidden=true;status.textContent='';sync();form.elements.house.focus();
+ };
+ buttons.gps.onclick=()=>{
+  fields.locationMode='gps';savePin(null);candidate=null;panel.hidden=true;sync();
+  const current=++request;
+  if(!window.isSecureContext||!navigator.geolocation){status.textContent=t('GPS is unavailable. Enter your address manually.');return}
+  status.textContent=t('Locating you…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+   if(!active()||request!==current||mode()!=='gps')return;
+   const point={lat:pos.coords.latitude,lng:pos.coords.longitude};
+   if(!validPin(point)){status.textContent=t('GPS is unavailable. Enter your address manually.');return}
+   buttons.gps.textContent=t('Refresh location');q('#accuracy').textContent='GPS ±'+Math.round(pos.coords.accuracy)+' m';
+   if(showMap(point))status.textContent=(pos.coords.accuracy>100?t('Approximate location. Adjust the pin before confirming.'):t('Confirm your delivery pin.'))+' ±'+Math.round(pos.coords.accuracy)+' m';
+  },err=>{
+   if(active()&&request===current)status.textContent=t(err.code===1?'Location permission denied. Enter your address manually.':'GPS is unavailable. Enter your address manually.');
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+ };
+ const search=q('#find-address'),query=q('#search-query'),results=q('#search-results');
+ query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search.click()}};
+ search.onclick=async()=>{
+  const term=query.value.trim();
+  if(!term){query.focus();return}
+  const ticket=++request;
+  search.disabled=true;results.replaceChildren();status.textContent=t('Finding address…');
+  try{
+   const params=new URLSearchParams({q:term,format:'jsonv2',limit:5,countrycodes:'in','accept-language':lang});
+   const response=await fetch(shop.addressSearch+'?'+params,{signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw Error();
+   const matches=await response.json();
+   if(!active()||ticket!==request)return;
+   status.textContent=t('No results. Try a nearby street or enter the address manually.');
+   for(const result of matches){
+    const pin={lat:Number(result.lat),lng:Number(result.lon)};
+    if(!validPin(pin)||!result.display_name)continue;
+    const button=document.createElement('button');button.type='button';button.className='chip';button.textContent=result.display_name;
+    button.onclick=()=>{
+     fields.locationMode='gps';savePin(null);sync();results.replaceChildren();
+     q('#accuracy').textContent='';q('#address-status').textContent='';
+     showMap(pin);status.textContent=t('Confirm your delivery pin.');
+    };
+    results.append(button);status.textContent='';
+   }
+  }catch{if(active()&&ticket===request)status.textContent=t('Search unavailable. Enter your address manually.')}
+  finally{setTimeout(()=>{search.disabled=false},1000)}
+ };
+ const lookup=q('#map-address'),message=q('#address-status');
+ lookup.onclick=async()=>{
+  if(!validPin(candidate)||lookup.disabled)return;
+  const point=candidate, snapshot=Object.fromEntries(addressKeys.map(key=>[key,form.elements[key].value]));
+  const params=new URLSearchParams({format:'jsonv2',addressdetails:'1',lat:point.lat,lon:point.lng,'accept-language':lang});
+  lookup.disabled=true;message.textContent=t('Finding address…');
+  const stillCurrent=()=>active()&&candidate===point&&mode()==='gps';
+  try{
+   const response=await fetch(shop.reverseGeocoder+'?'+params,{signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw Error();
+   const {address:a}=await response.json();
+   if(!a)throw Error();
+   if(!stillCurrent())return;
+   const mapped={house:a.house_number,street:a.road||a.pedestrian||a.residential,locality:a.suburb||a.neighbourhood||a.village,city:a.city||a.town||a.village||a.county,postal:a.postcode};
+   if(!Object.values(mapped).some(Boolean))throw Error();
+   for(const [key,value] of Object.entries(mapped)){
+    const input=form.elements[key];
+    if(value&&input.value===snapshot[key])input.value=String(value).slice(0,input.maxLength);
+   }
+   persistFields(form);message.textContent=t('Review the address below.');
+  }catch{if(stillCurrent())message.textContent=t('Address unavailable. Enter it below or share the pin.')}
+  finally{setTimeout(()=>{lookup.disabled=false},1000)}
+ };
+ q('#confirm-pin').onclick=()=>{
+  if(!validPin(candidate))return;
+  if(message.textContent!==t('Review the address below.'))lookup.click();
+  savePin(candidate);q('#confirm-pin').disabled=true;
+  status.textContent=t('Delivery pin confirmed.');
+ };
+ sync();
+ if(mode()==='gps'&&validPin(fields.pin)&&showMap(fields.pin)){
+  pinLink(fields.pin);q('#confirm-pin').disabled=true;status.textContent=t('Delivery pin confirmed.');
+ }
+ return ()=>{request++;map?.remove()};
+}
+
 function bindCheckout(){
  const form=q('#checkout');
  function method(){
   const delivery=form.elements.method.value==='Delivery';
+  releaseMap();releaseMap=()=>{};
   q('#fulfil').innerHTML=fulfil(t,delivery,fields);
   q('#estimate').innerHTML=estimate(cart,t,delivery?shop.deliveryCharge:0);
+  if(delivery)releaseMap=bindLocation(form);
   q('#place-total').textContent=rupees(amount(cart)+(delivery?shop.deliveryCharge:0));
  }
- method();
+ function schedule(){
+  const date=form.elements.date,time=form.elements.time;
+  date.min=tomorrowIST();date.setCustomValidity('');time.setCustomValidity('');
+  for(const option of time.options)if(option.value)option.disabled=!date.value||!futureEvent(date.value,option.value);
+  const invalid=(date.value&&date.value<date.min)||(date.value&&time.value&&!futureEvent(date.value,time.value));
+  q('#schedule-error').textContent=invalid?t('Choose tomorrow or later and an evening slot at least 12 hours ahead.'):'';
+  if(invalid)(date.value<date.min?date:time).setCustomValidity(q('#schedule-error').textContent);
+ }
+ method();schedule();
  form.oninput=()=>persistFields(form);
- form.onchange=e=>{persistFields(form);if(e.target.name==='method')method()};
+ form.onchange=e=>{persistFields(form);if(e.target.name==='method')method();if(['date','time'].includes(e.target.name))schedule()};
  form.onsubmit=async e=>{
   e.preventDefault();persistFields(form);
-  if(!futureEvent(fields.date,fields.time)){q('#error').textContent=t('Choose a later event time.');return}
+  if(!futureEvent(fields.date,fields.time)){q('#error').textContent=t('Choose tomorrow or later and an evening slot at least 12 hours ahead.');return}
   if(!/^(?:\+?91)?[6-9]\d{9}$/.test(fields.phone.replace(/[\s()-]/g,''))){form.elements.phone.setCustomValidity(t('Please check the form and try again.'));form.elements.phone.reportValidity();form.elements.phone.oninput=()=>form.elements.phone.setCustomValidity('');return}
+  const delivery=fields.method==='Delivery';
+  const order={...fields,plan:cart,area:delivery?(fields.area||''):'',address:delivery?formatAddress(fields):'',locationMode:fields.locationMode==='gps'?'gps':'manual'};
+  if(!delivery)for(const key of addressKeys)delete order[key];
+  order.pin=delivery&&order.locationMode==='gps'?fields.pin:null;
+  if(delivery&&!validDelivery(order)){
+   q('#error').textContent=t(order.locationMode==='gps'?'Confirm your delivery pin.':'Complete your delivery address.');
+   if(order.locationMode==='gps')q('#gps-status').textContent=q('#error').textContent;
+   (order.locationMode==='gps'?q('#locate'):form.elements.house).focus();return;
+  }
   const button=form.querySelector('button[type=submit]');const originalButton=button.innerHTML;button.disabled=true;button.textContent=t('Sending…');q('#error').textContent='';
-  const order={plan:cart,...fields,area:fields.method==='Delivery'?(fields.area||''):'',address:fields.method==='Delivery'?(fields.address||''):''};
   const signature=JSON.stringify(order);
   let token=storage(sessionStorage,'sf.request',null);
   if(!token||token.signature!==signature){token={id:crypto.randomUUID(),signature};save(sessionStorage,'sf.request',token)}

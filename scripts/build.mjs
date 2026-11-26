@@ -1,12 +1,12 @@
 import {readdir,readFile,mkdir,writeFile,copyFile} from 'node:fs/promises';
 import path from 'node:path';
 const assets={};
-const types={'.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp'};
+const types={'.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
 async function collect(dir){
  for(const f of await readdir(dir,{withFileTypes:true})){
   const full=path.join(dir,f.name);
   if(f.isDirectory()){await collect(full);continue}
-  const ext=path.extname(full),binary=ext==='.webp';
+  const ext=path.extname(full),binary=['.webp','.png'].includes(ext);
   assets['/'+path.relative('public',full).split(path.sep).join('/')]={type:types[ext],binary,data:(await readFile(full)).toString(binary?'base64':'utf8')};
  }
 }
